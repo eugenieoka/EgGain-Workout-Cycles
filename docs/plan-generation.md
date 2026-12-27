@@ -90,19 +90,40 @@ order is:
 6. lower id;
 7. name (deterministic tie-break).
 
+### Preferred and fallback tiers
+
+Before selection, exercises are split into two tiers. An exercise is a
+fallback when its `selection_priority` is below 20 or when it is a
+duration-based `Corrective` exercise:
+
+- `Step Ups` and `Bilateral Dumbbell Wrist Curl` have priority 10;
+- `Plank` and `Side Plank` are duration-based corrective holds.
+
+Preferred exercises are always used first. Fallback exercises are selected
+only when preferred options for the day are exhausted, so with gym equipment
+the plan uses loaded movements instead of planks, step-ups, or filler
+isolation exercises. A bodyweight-only profile or a very small catalog still
+falls back to planks and step-ups instead of returning an empty day.
+
 ## Day composition
 
-1. For each target group in order, pick the best remaining exercise for that
-   group, unless the day or session limit is reached.
-2. Fill the remaining slots with any exercise for the day's target groups.
-3. A day never exceeds six exercises or the configured session limit.
+1. For each target group in order, pick the best remaining preferred exercise
+   for that group, unless the day or session limit is reached.
+2. Fill the remaining slots with preferred exercises for the day's target
+   groups. Repeated preferred exercises are allowed before any fallback tier
+   is considered.
+3. If no preferred exercise can fill a slot, try unused fallback exercises and
+   then repeated fallback exercises.
+4. A day never exceeds six exercises or the configured session limit.
    `maxSessionMinutes` defaults to 90.
-4. An exercise is normally used at most once per week. A `Main` compound lift
-   may repeat across days so full-body and upper/lower splits keep their
-   primary movements.
-5. A day does not repeat a movement pattern, except for `Other` and except for
+5. A `Main` compound lift may repeat across days so full-body and upper/lower
+   splits keep their primary movements (for example, `Bench Press` and
+   `Barbell Back Squat`). Other exercises are normally used once per week and
+   are repeated only when the catalog does not provide unused preferred
+   candidates.
+6. A day does not repeat a movement pattern, except for `Other` and except for
    the specialization pick. This keeps the day varied.
-6. Generated days use zero-based `dayIndex` values that match the database
+7. Generated days use zero-based `dayIndex` values that match the database
    and service contracts.
 
 ## Specialization focus
@@ -151,7 +172,7 @@ weightKg = round((1RM / (1 + reps / 30)) / 2.5) * 2.5
 `PlannedExercise::weightKg` is optional and is persisted through
 `PlanMapper` into `plan_exercises.weight_kg`. Duration-based plan entries use
 `plan_exercises.duration_sec` instead of `reps`; see [db.md](db.md) for the
-version 3 schema and migration.
+current schema and migrations.
 
 ## Warmup and cooldown presentation
 

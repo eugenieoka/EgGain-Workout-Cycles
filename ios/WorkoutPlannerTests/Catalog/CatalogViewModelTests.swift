@@ -86,7 +86,7 @@ final class CatalogViewModelTests: XCTestCase {
         viewModel.structure = .isolation
         XCTAssertEqual(
             Set(viewModel.filteredExercises.map(\.id)),
-            [11, 12, 13, 20, 22, 23, 24, 25, 32, 39, 42, 43, 44, 46, 47, 50, 51, 54]
+            [11, 12, 13, 20, 22, 23, 24, 25, 32, 39, 42, 43, 44, 46, 47, 50, 51, 53, 54]
         )
         viewModel.resetFilters()
 

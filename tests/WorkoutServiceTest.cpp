@@ -301,6 +301,30 @@ TEST_F(WorkoutServiceTest, GeneratePlanForGoalsAndFrequencies) {
     }
 }
 
+TEST_F(WorkoutServiceTest, EquipmentPlansSkipFallbackExercisesAndKeepMainLiftRepeats) {
+    const core::UserProfile profile =
+        makeProfile("Equipment Plan", core::TrainingGoal::Hypertrophy,
+                    core::TrainingFrequency::Days4);
+    const core::WorkoutPlan plan = service->generatePlan(profile);
+    ASSERT_FALSE(plan.isEmpty());
+
+    int benchPressCount = 0;
+    for (const core::PlanDay& day : plan.getDays()) {
+        EXPECT_EQ(day.exercises.size(), 6u);
+        for (const core::PlannedExercise& planned : day.exercises) {
+            const auto exercise = service->getExercise(planned.exerciseId);
+            ASSERT_TRUE(exercise.has_value());
+            EXPECT_NE(exercise->getName(), "Step Ups");
+            EXPECT_NE(exercise->getName(), "Plank");
+            EXPECT_NE(exercise->getName(), "Side Plank");
+            if (exercise->getName() == "Bench Press") {
+                ++benchPressCount;
+            }
+        }
+    }
+    EXPECT_GE(benchPressCount, 2);
+}
+
 TEST_F(WorkoutServiceTest, GeneratePlanAcceptsSpecializationFocusAndPersistsNotes) {
     const core::UserProfile profile =
         makeProfile("Focused", core::TrainingGoal::Strength,

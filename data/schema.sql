@@ -1,7 +1,7 @@
 PRAGMA foreign_keys = ON;
 
 -- Schema version for future migrations.
-PRAGMA user_version = 3;
+PRAGMA user_version = 4;
 
 -- 1. Exercise catalog (for ExerciseRepository)
 CREATE TABLE IF NOT EXISTS exercises (

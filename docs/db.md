@@ -6,10 +6,11 @@ This document describes the SQLite schema, how it maps to the domain model, and 
 
 | File | Purpose |
 |---|---|
-| `data/schema.sql` | DDL: tables, constraints, indexes, `PRAGMA user_version = 3` |
+| `data/schema.sql` | DDL: tables, constraints, indexes, `PRAGMA user_version = 4` |
 | `data/seed.sql` | Base catalog of 58 exercises, their measurement, priorities and secondary muscle groups |
 | `data/migrations/002_add_selection_priority.sql` | Migration from schema version 1 to 2 |
 | `data/migrations/003_add_exercise_measurement.sql` | Migration from schema version 2 to 3 |
+| `data/migrations/004_refine_catalog_priorities.sql` | Migration from schema version 3 to 4 |
 | `include/db/Database.h` | Connection, `Statement` (RAII), transactions |
 | `include/db/DatabaseInitializer.h` | Schema version check, migrations and seed |
 | `include/db/UserRepository.h` | User profiles and 1RM estimates |
@@ -46,6 +47,7 @@ For a version 1 database:
 ```bash
 sqlite3 workout.db < data/migrations/002_add_selection_priority.sql
 sqlite3 workout.db < data/migrations/003_add_exercise_measurement.sql
+sqlite3 workout.db < data/migrations/004_refine_catalog_priorities.sql
 sqlite3 workout.db < data/seed.sql
 ```
 
@@ -53,6 +55,14 @@ For a version 2 database:
 
 ```bash
 sqlite3 workout.db < data/migrations/003_add_exercise_measurement.sql
+sqlite3 workout.db < data/migrations/004_refine_catalog_priorities.sql
+sqlite3 workout.db < data/seed.sql
+```
+
+For a version 3 database:
+
+```bash
+sqlite3 workout.db < data/migrations/004_refine_catalog_priorities.sql
 sqlite3 workout.db < data/seed.sql
 ```
 
@@ -126,6 +136,13 @@ are ranked in this order:
 
 Higher priority therefore decides between exercises with the same structure and role, and also
 decides which exercise is selected when the session time limit allows only one of them.
+
+For selection, exercises are split into preferred and fallback tiers. An exercise is a fallback
+when `selection_priority` is below 20 or when it is a duration-based `Corrective` hold. The seed
+therefore gives `Step Ups` (id 52) and `Bilateral Dumbbell Wrist Curl` (id 47) priority 10, and
+marks `Side Plank` (id 53) as `Isolation`. `PlanGenerator` fills a day from preferred exercises
+first and uses fallback exercises only when preferred options are exhausted, for example in a
+bodyweight-only profile or a small catalog.
 
 ### `exercise_secondary_muscles`
 
@@ -290,18 +307,21 @@ exactly one positive target: `reps` or `durationSec`. Duration rows must not hav
 
 ## Schema versioning
 
-The current schema version is **3** (`PRAGMA user_version`). Migration history:
+The current schema version is **4** (`PRAGMA user_version`). Migration history:
 
 | Version | File | Change |
 |---|---|---|
 | 1 | `data/schema.sql` | Initial schema |
 | 2 | `data/migrations/002_add_selection_priority.sql` | Adds `exercises.selection_priority` and fills the base catalog priorities |
 | 3 | `data/migrations/003_add_exercise_measurement.sql` | Adds `exercises.measurement`, marks timed/cardio/mobility exercises as duration-based, removes their 1RMs, and rebuilds `plan_exercises` to store either `reps` or `duration_sec` |
+| 4 | `data/migrations/004_refine_catalog_priorities.sql` | Refines catalog metadata for plan selection: lowers `Step Ups` and `Bilateral Dumbbell Wrist Curl` priority to 10 and marks `Side Plank` as `Isolation` |
 
 During the version 2 → 3 migration, existing timed plan rows are converted to
 `duration_sec = exercises.estimated_set_duration_sec`; their `reps` and
 `weight_kg` are cleared. The migration also removes 1RM entries for duration
-exercises and adds the new catalog exercises through `seed.sql`.
+exercises and adds the new catalog exercises through `seed.sql`. The version
+3 → 4 migration updates catalog metadata in existing databases; fresh databases
+get the same values directly from `seed.sql`.
 
 `DatabaseInitializer` chooses the path by version:
 
@@ -324,9 +344,10 @@ After the run the initializer verifies that `user_version` equals the current ve
 - exercise selection priority round-trip;
 - duration-based plan rows and measurement round-trip;
 - rejection of invalid plan targets (both reps and duration, duration with weight);
-- fresh database initialization with all 58 exercises at schema version 3;
-- migration from the frozen v1 schema through v2 and v3: existing rows are preserved, priorities are applied, and duration 1RMs/plan rows are converted;
+- fresh database initialization with all 58 exercises at schema version 4, including refined priorities and `Side Plank` isolation metadata;
+- migration from the frozen v1 schema through v2, v3 and v4: existing rows are preserved, priorities are applied, and duration 1RMs/plan rows are converted;
 - migration from a v2 database with duration and 1RM data;
+- migration from a v3 database with catalog metadata corrections;
 - repeated initialization and rejection of a newer schema version.
 
 The data path is passed through `WORKOUT_DATA_DIR`; the v1 schema fixture is passed through

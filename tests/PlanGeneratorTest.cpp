@@ -106,6 +106,41 @@ std::vector<Exercise> makeCatalog() {
     };
 }
 
+Exercise makeCorrectiveHold(ExerciseId id,
+                            std::string name,
+                            MuscleGroup muscle,
+                            int setDurationSec = 45) {
+    auto exercise = Exercise::create(
+        id,
+        std::move(name),
+        "",
+        muscle,
+        {},
+        ExerciseStructure::Isolation,
+        ExerciseKind::Resistance,
+        PurposeType::Corrective,
+        MovementPattern::Other,
+        Equipment::None,
+        Equipment::None,
+        1,
+        3.0,
+        setDurationSec,
+        "",
+        "",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        std::nullopt,
+        std::nullopt,
+        40,
+        ExerciseMeasurement::Duration);
+    EXPECT_TRUE(exercise.has_value());
+    return *exercise;
+}
+
 bool containsExercise(const WorkoutPlan& plan, ExerciseId exerciseId) {
     for (const PlanDay& day : plan.getDays()) {
         for (const PlannedExercise& exercise : day.exercises) {
@@ -694,6 +729,66 @@ TEST(SpecializationFocus, MapsToMajorMuscleGroups) {
               MajorMuscleGroup::Core);
     EXPECT_STREQ(toString(SpecializationFocus::Chest), "Chest");
     EXPECT_STREQ(toString(SpecializationFocus::None), "None");
+}
+
+TEST(PlanGenerator, PrefersLoadedExercisesOverFallbackExercises) {
+    const UserProfile user =
+        makeUser(TrainingGoal::Hypertrophy, TrainingFrequency::Days2);
+
+    const std::vector<Exercise> catalog{
+        makeExercise(1, "Back Squat", MuscleGroup::Legs_Quads,
+                     MovementPattern::Squat, ExerciseStructure::Compound,
+                     false, 60, Equipment::None, false, 90),
+        makeExercise(2, "Leg Curl", MuscleGroup::Legs_Hamstrings,
+                     MovementPattern::Other, ExerciseStructure::Isolation,
+                     false, 60, Equipment::None, false, 60),
+        makeExercise(3, "Leg Extension", MuscleGroup::Legs_Quads,
+                     MovementPattern::Other, ExerciseStructure::Isolation,
+                     false, 60, Equipment::None, false, 60),
+        makeExercise(4, "Bench Press", MuscleGroup::Chest_Upper,
+                     MovementPattern::Push_Horizontal,
+                     ExerciseStructure::Compound, false, 60, Equipment::None,
+                     false, 100),
+        makeExercise(5, "Hanging Leg Raise", MuscleGroup::Core_Abs,
+                     MovementPattern::Other, ExerciseStructure::Compound,
+                     false, 60, Equipment::None, false, 20),
+        makeExercise(6, "Romanian Deadlift", MuscleGroup::Legs_Hamstrings,
+                     MovementPattern::Hinge, ExerciseStructure::Compound,
+                     false, 60, Equipment::None, false, 90),
+        makeExercise(7, "Step Ups", MuscleGroup::Legs_Quads,
+                     MovementPattern::Lunge, ExerciseStructure::Compound,
+                     false, 60, Equipment::None, false, 10),
+        makeCorrectiveHold(8, "Plank", MuscleGroup::Core_Abs),
+        makeCorrectiveHold(9, "Side Plank", MuscleGroup::Core_Obliques),
+    };
+
+    const WorkoutPlan plan = PlanGenerator::generate(user, catalog);
+
+    ASSERT_EQ(plan.getDayCount(), 2u);
+    for (const PlanDay& day : plan.getDays()) {
+        EXPECT_EQ(day.exercises.size(), 6u);
+        EXPECT_FALSE(containsExercise(plan, 7));
+        EXPECT_FALSE(containsExercise(plan, 8));
+        EXPECT_FALSE(containsExercise(plan, 9));
+    }
+}
+
+TEST(PlanGenerator, UsesFallbackExercisesWhenPreferredUnavailable) {
+    const UserProfile user =
+        makeUser(TrainingGoal::Hypertrophy, TrainingFrequency::Days2);
+
+    const std::vector<Exercise> catalog{
+        makeExercise(52, "Step Ups", MuscleGroup::Legs_Quads,
+                     MovementPattern::Lunge, ExerciseStructure::Compound,
+                     false, 60, Equipment::None, false, 10),
+        makeCorrectiveHold(20, "Plank", MuscleGroup::Core_Abs),
+    };
+
+    const WorkoutPlan plan = PlanGenerator::generate(user, catalog);
+
+    ASSERT_FALSE(plan.isEmpty());
+    EXPECT_TRUE(containsExercise(plan, 52));
+    EXPECT_TRUE(containsExercise(plan, 20));
 }
 
 TEST(PlanGenerator, IsDeterministic) {

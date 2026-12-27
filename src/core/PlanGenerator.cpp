@@ -17,6 +17,12 @@ constexpr int kDefaultMaxSessionMinutes = 90;
 constexpr std::size_t kMaxExercisesPerDay = 6;
 constexpr double kWeightRoundingStepKg = 2.5;
 constexpr double kEpleyRepsDivisor = 30.0;
+constexpr int kMinimumPreferredPriority = 20;
+
+enum class SelectionTier {
+    Preferred,
+    Fallback
+};
 
 enum class DayType {
     FullBody,
@@ -145,6 +151,23 @@ struct Prescription {
             return 4;
     }
     return 4;
+}
+
+[[nodiscard]] bool isFallbackExercise(const Exercise& exercise) noexcept {
+    if (exercise.getSelectionPriority() < kMinimumPreferredPriority) {
+        return true;
+    }
+
+    // Duration-based corrective holds (Plank, Side Plank) are useful
+    // fallbacks, but should not displace loaded strength exercises.
+    return exercise.getMeasurement() == ExerciseMeasurement::Duration &&
+           exercise.getPurposeType() == PurposeType::Corrective;
+}
+
+[[nodiscard]] bool matchesTier(const Exercise& exercise,
+                               SelectionTier tier) noexcept {
+    const bool fallback = isFallbackExercise(exercise);
+    return tier == SelectionTier::Fallback ? fallback : !fallback;
 }
 
 [[nodiscard]] bool isEligible(const Exercise& exercise,
@@ -286,9 +309,14 @@ struct Prescription {
 
     const auto pick = [&](MajorMuscleGroup target,
                           bool allowWeekUsed,
-                          bool allowDuplicatePattern) -> const Exercise* {
+                          bool allowDuplicatePattern,
+                          SelectionTier tier) -> const Exercise* {
         for (const Exercise* exercise : pool) {
             if (dayUsed.count(exercise->getId()) != 0) {
+                continue;
+            }
+
+            if (!matchesTier(*exercise, tier)) {
                 continue;
             }
 
@@ -317,9 +345,14 @@ struct Prescription {
         return nullptr;
     };
 
-    const auto pickForTargets = [&](bool allowWeekUsed) -> const Exercise* {
+    const auto pickForTargets = [&](bool allowWeekUsed,
+                                    SelectionTier tier) -> const Exercise* {
         for (const Exercise* exercise : pool) {
             if (dayUsed.count(exercise->getId()) != 0) {
+                continue;
+            }
+
+            if (!matchesTier(*exercise, tier)) {
                 continue;
             }
 
@@ -354,15 +387,23 @@ struct Prescription {
             break;
         }
 
-        if (const Exercise* exercise = pick(target, false, false)) {
+        if (const Exercise* exercise =
+                pick(target, false, false, SelectionTier::Preferred)) {
             add(exercise);
         }
     }
 
     while (selected.size() < kMaxExercisesPerDay) {
-        const Exercise* exercise = pickForTargets(false);
+        const Exercise* exercise =
+            pickForTargets(false, SelectionTier::Preferred);
         if (exercise == nullptr) {
-            exercise = pickForTargets(true);
+            exercise = pickForTargets(true, SelectionTier::Preferred);
+        }
+        if (exercise == nullptr) {
+            exercise = pickForTargets(false, SelectionTier::Fallback);
+        }
+        if (exercise == nullptr) {
+            exercise = pickForTargets(true, SelectionTier::Fallback);
         }
 
         if (exercise == nullptr) {
@@ -375,9 +416,15 @@ struct Prescription {
     // session limits allow it. The extra pick may repeat a movement pattern
     // that is already present in the day.
     if (focusIsTarget && selected.size() < kMaxExercisesPerDay) {
-        if (const Exercise* exercise =
-                pick(*focusGroup, /*allowWeekUsed=*/true,
-                     /*allowDuplicatePattern=*/true)) {
+        const Exercise* exercise =
+            pick(*focusGroup, /*allowWeekUsed=*/true,
+                 /*allowDuplicatePattern=*/true, SelectionTier::Preferred);
+        if (exercise == nullptr) {
+            exercise = pick(*focusGroup, /*allowWeekUsed=*/true,
+                            /*allowDuplicatePattern=*/true,
+                            SelectionTier::Fallback);
+        }
+        if (exercise != nullptr) {
             add(exercise);
         }
     }

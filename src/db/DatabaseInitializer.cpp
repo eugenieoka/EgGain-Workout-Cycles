@@ -15,6 +15,7 @@ struct Migration {
 constexpr Migration kMigrations[] = {
     {2, "migrations/002_add_selection_priority.sql"},
     {3, "migrations/003_add_exercise_measurement.sql"},
+    {4, "migrations/004_refine_catalog_priorities.sql"},
 };
 
 } // namespace

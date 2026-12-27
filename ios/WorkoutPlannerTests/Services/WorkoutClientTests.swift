@@ -129,7 +129,7 @@ final class WorkoutClientTests: XCTestCase {
         let generatedExercises = generated.days.flatMap(\.exercises)
         XCTAssertFalse(generatedExercises.isEmpty)
         XCTAssertTrue(generatedExercises.allSatisfy { $0.sets == 4 && $0.restSec == 270 })
-        XCTAssertTrue(generatedExercises.contains { $0.measurement == .duration })
+        XCTAssertFalse(generatedExercises.contains { $0.measurement == .duration })
         for entry in generatedExercises {
             if entry.measurement == .duration {
                 XCTAssertEqual(entry.reps, 0)
@@ -206,18 +206,34 @@ final class WorkoutClientTests: XCTestCase {
         )
         XCTAssertFalse(missingUpdate)
 
-        let editedDuration = try XCTUnwrap(
-            editedPlan.days.flatMap(\.exercises).first { $0.measurement == .duration }
+        var durationForm = ProfileFormData()
+        durationForm.name = "Длительность"
+        durationForm.goal = .strength
+        durationForm.frequency = .days4
+        durationForm.availableEquipment = []
+        let durationProfileId = try await client.saveProfile(durationForm)
+        let durationGenerated = try await client.generatePlan(profileId: durationProfileId, focus: .none)
+        XCTAssertTrue(durationGenerated.days.flatMap(\.exercises).contains { $0.measurement == .duration })
+        let durationPlanId = try await client.saveGeneratedPlan(
+            durationGenerated,
+            profileId: durationProfileId,
+            name: "Длительность",
+            isActive: false,
+            notes: ""
         )
-        let durationDayIndex = try XCTUnwrap(
-            editedPlan.days.first { day in
-                day.exercises.contains { $0.position == editedDuration.position } &&
-                    day.exercises.contains { $0.exerciseId == editedDuration.exerciseId }
-            }?.dayIndex
+        let durationPlanValue = try await client.getPlan(id: durationPlanId)
+        let durationPlan = try XCTUnwrap(durationPlanValue)
+        let durationDay = try XCTUnwrap(
+            durationPlan.days.first { day in
+                day.exercises.contains { $0.measurement == .duration }
+            }
+        )
+        let editedDuration = try XCTUnwrap(
+            durationDay.exercises.first { $0.measurement == .duration }
         )
         let durationUpdated = try await client.updatePlanExercise(
-            planId: planId,
-            dayIndex: durationDayIndex,
+            planId: durationPlanId,
+            dayIndex: durationDay.dayIndex,
             position: editedDuration.position,
             sets: 3,
             reps: nil,
@@ -226,10 +242,10 @@ final class WorkoutClientTests: XCTestCase {
             weightKg: nil
         )
         XCTAssertTrue(durationUpdated)
-        let durationPlanValue = try await client.getPlan(id: planId)
-        let durationPlan = try XCTUnwrap(durationPlanValue)
+        let updatedDurationPlanValue = try await client.getPlan(id: durationPlanId)
+        let updatedDurationPlan = try XCTUnwrap(updatedDurationPlanValue)
         let durationExercise = try XCTUnwrap(
-            durationPlan.exercise(dayIndex: durationDayIndex, position: editedDuration.position)
+            updatedDurationPlan.exercise(dayIndex: durationDay.dayIndex, position: editedDuration.position)
         )
         XCTAssertEqual(durationExercise.measurement, .duration)
         XCTAssertEqual(durationExercise.reps, 0)

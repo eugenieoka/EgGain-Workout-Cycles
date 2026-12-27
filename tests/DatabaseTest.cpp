@@ -442,6 +442,10 @@ TEST(DatabaseInitializerTest, CreatesCurrentSchemaVersionForFreshDatabase) {
     EXPECT_EQ(repo.findById(58)->getSelectionPriority(), 20);
     EXPECT_EQ(repo.findById(20)->getMeasurement(),
               core::ExerciseMeasurement::Duration);
+    EXPECT_EQ(repo.findById(47)->getSelectionPriority(), 10);
+    EXPECT_EQ(repo.findById(52)->getSelectionPriority(), 10);
+    EXPECT_EQ(repo.findById(53)->getStructure(),
+              core::ExerciseStructure::Isolation);
 }
 
 TEST(DatabaseInitializerTest, MigratesVersionOneDatabase) {
@@ -543,6 +547,26 @@ TEST(DatabaseInitializerTest, MigratesVersionTwoDurationAndOneRepMaxData) {
     ASSERT_TRUE(run.durationSec.has_value());
     EXPECT_EQ(*run.durationSec, 60);
     EXPECT_FALSE(run.weightKg.has_value());
+}
+
+TEST(DatabaseInitializerTest, MigratesVersionThreeCatalogMetadata) {
+    Database db(":memory:");
+    db.executeFile(std::string(WORKOUT_DATA_DIR) + "/schema.sql");
+    db.executeFile(std::string(WORKOUT_DATA_DIR) + "/seed.sql");
+    db.execute("PRAGMA user_version = 3;");
+    db.execute("UPDATE exercises SET selection_priority = 25 WHERE id = 47;");
+    db.execute("UPDATE exercises SET selection_priority = 30 WHERE id = 52;");
+    db.execute("UPDATE exercises SET structure = 0 WHERE id = 53;");
+
+    DatabaseInitializer(db, WORKOUT_DATA_DIR).initialize();
+
+    EXPECT_EQ(schemaVersion(db), DatabaseInitializer::kCurrentSchemaVersion);
+    ExerciseRepository repo(db);
+    ASSERT_EQ(repo.findAll().size(), 58u);
+    EXPECT_EQ(repo.findById(47)->getSelectionPriority(), 10);
+    EXPECT_EQ(repo.findById(52)->getSelectionPriority(), 10);
+    EXPECT_EQ(repo.findById(53)->getStructure(),
+              core::ExerciseStructure::Isolation);
 }
 
 TEST(DatabaseInitializerTest, IsIdempotent) {

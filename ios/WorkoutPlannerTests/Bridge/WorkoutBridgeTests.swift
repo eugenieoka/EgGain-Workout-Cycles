@@ -342,6 +342,12 @@ final class WorkoutBridgeTests: XCTestCase {
         let sidePlank = try await exercise(named: "Side Plank")
         XCTAssertEqual(sidePlank.exerciseId, 53)
         XCTAssertEqual(sidePlank.measurement, .duration)
+        XCTAssertEqual(sidePlank.structure, .isolation)
+
+        let stepUps = try await exercise(named: "Step Ups")
+        XCTAssertEqual(stepUps.selectionPriority, 10)
+        let wristCurl = try await exercise(named: "Bilateral Dumbbell Wrist Curl")
+        XCTAssertEqual(wristCurl.selectionPriority, 10)
 
         let fetchedExercise = try await bridge.getExerciseAsync(id: 3)
         let fetched = try XCTUnwrap(fetchedExercise)
@@ -429,7 +435,12 @@ final class WorkoutBridgeTests: XCTestCase {
                 }
             }
         }
-        XCTAssertTrue(hypertrophy.days.flatMap(\.exercises).contains { $0.measurement == .duration })
+        let fallbackNames: Set = ["Plank", "Side Plank", "Step Ups", "Bilateral Dumbbell Wrist Curl"]
+        XCTAssertFalse(
+            hypertrophy.days.flatMap(\.exercises).contains {
+                fallbackNames.contains($0.exerciseName)
+            }
+        )
 
         let strengthForm = makeForm(name: "Strength")
         strengthForm.goal = .strength
@@ -449,6 +460,24 @@ final class WorkoutBridgeTests: XCTestCase {
                 XCTAssertEqual(planned.reps, 5)
                 XCTAssertNil(planned.durationSec)
             }
+        }
+        XCTAssertFalse(strength.days.flatMap(\.exercises).contains { fallbackNames.contains($0.exerciseName) })
+    }
+
+    func testGeneratePlanBodyweightUsesFallbackDurationExercises() async throws {
+        let form = makeForm(name: "Bodyweight")
+        form.availableEquipment = WPEquipmentMask(rawValue: 0)
+        let profileId = try await bridge.saveProfileAsync(form)
+
+        let plan = try await bridge.generatePlanAsync(profileId: profileId, focus: .none)
+        let exercises = plan.days.flatMap(\.exercises)
+        XCTAssertFalse(exercises.isEmpty)
+        XCTAssertTrue(exercises.contains { $0.exerciseName == "Plank" && $0.measurement == .duration })
+        for planned in exercises where planned.measurement == .duration {
+            XCTAssertEqual(planned.reps, 0)
+            XCTAssertNotNil(planned.durationSec)
+            XCTAssertGreaterThan(planned.durationSec?.intValue ?? 0, 0)
+            XCTAssertNil(planned.weightKg)
         }
     }
 
@@ -719,7 +748,9 @@ final class WorkoutBridgeTests: XCTestCase {
     }
 
     func testUpdateDurationPlanExercise() async throws {
-        let profileId = try await bridge.saveProfileAsync(makeForm())
+        let form = makeForm()
+        form.availableEquipment = WPEquipmentMask(rawValue: 0)
+        let profileId = try await bridge.saveProfileAsync(form)
         let generated = try await bridge.generatePlanAsync(profileId: profileId, focus: .none)
         let planId = try await bridge.saveGeneratedPlanAsync(
             generated, profileId: profileId, name: "Duration", isActive: false, notes: ""
