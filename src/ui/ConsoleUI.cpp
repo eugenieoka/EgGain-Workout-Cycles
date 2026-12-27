@@ -1672,8 +1672,8 @@ void ConsoleUI::editPlanExercise() {
 
     try {
         if (!service_.updatePlanExercise(id, day.dayIndex, exercise.position,
-                                         sets, reps, durationSec, restSec,
-                                         weightKg)) {
+                                         exercise.exerciseId, sets, reps,
+                                         durationSec, restSec, weightKg)) {
             out_ << notFound << '\n';
             return;
         }

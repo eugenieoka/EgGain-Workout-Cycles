@@ -98,9 +98,13 @@ SwiftUI View
   plan, review warmup/cooldown recommendations, reps or durations, and
   approximate weights for reps-based exercises, and save multiple plans.
 - **Plans**: view saved plans for the selected profile, inspect plan details,
-  activate or delete a plan, and edit one exercise: sets, reps, rest, and
-  optional working weight for reps-based exercises, or sets, per-set duration,
-  and rest for duration-based exercises.
+  activate or delete a plan, and edit one exercise: replace it from the full
+  searchable catalog, then set reps, rest, and optional working weight for
+  reps-based exercises, or per-set duration and rest for duration-based
+  exercises. Replacement keeps sets and rest, keeps reps or duration when the
+  measurement mode is unchanged, resets weight, and clears the old exercise's
+  notes. Switching measurement mode uses defaults of 10 reps or 30 seconds.
+  Duplicate exercises, including within one day, are allowed.
 
 The interface uses standard SwiftUI navigation, forms, lists, pickers,
 steppers, toggles, alerts, confirmation dialogs, SF Symbols, system colors, and
@@ -150,12 +154,12 @@ xcodebuild test \
 The test target is hosted in the app and covers:
 
 - bridge initialization, profile/1RM/catalog/plan operations, error mapping,
-  and serialized concurrent calls, including measurement/duration DTOs and
-  duration plan editing;
+  and serialized concurrent calls, including measurement/duration DTOs,
+  duration plan editing, and exercise replacement;
 - `WorkoutClient` mappings and in-memory plan flows, including duration-aware
-  mock generation/validation and unsupported 1RM errors;
+  mock generation/validation, exercise replacement, and unsupported 1RM errors;
 - session state, profile/catalog/generator/plan view models, and plan exercise
-  editing for reps- and duration-based exercises;
+  editing and replacement for reps- and duration-based exercises;
 - exercise media: manifest coverage of all 58 canonical exercises, existence
   and 512×512 decoding of all 110 WebP files, graceful handling of missing or
   corrupt manifests/files, and media lookup for every exercise;

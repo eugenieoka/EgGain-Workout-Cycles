@@ -91,13 +91,14 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)updatePlanExerciseForPlanId:(int64_t)planId
                            dayIndex:(NSInteger)dayIndex
                            position:(NSInteger)position
+                         exerciseId:(int64_t)exerciseId
                                sets:(NSInteger)sets
                                reps:(nullable NSNumber *)reps
                         durationSec:(nullable NSNumber *)durationSec
                             restSec:(NSInteger)restSec
                            weightKg:(nullable NSNumber *)weightKg
                          completion:(void (^)(BOOL updated, NSError * _Nullable error))completion
-    NS_SWIFT_NAME(updatePlanExercise(planId:dayIndex:position:sets:reps:durationSec:restSec:weightKg:completion:));
+    NS_SWIFT_NAME(updatePlanExercise(planId:dayIndex:position:exerciseId:sets:reps:durationSec:restSec:weightKg:completion:));
 - (void)activatePlanWithId:(int64_t)planId
                 completion:(void (^)(BOOL activated, NSError * _Nullable error))completion
     NS_SWIFT_NAME(activatePlan(id:completion:));

@@ -72,10 +72,13 @@ or incomplete fields are rejected: `Reps` together with `DurationSec`, an
 explicit `Duration` exercise without `DurationSec`, or weight on a duration
 exercise all fail validation.
 
-`WorkoutService::updatePlanExercise` accepts nullable `reps` and `durationSec`
-and validates them against the catalog exercise's measurement. Attempting to
-set a 1RM on a duration exercise fails with `ServiceError` code
-`UNSUPPORTED_MEASUREMENT`.
+`WorkoutService::updatePlanExercise` accepts the target `exerciseId`, nullable
+`reps`, and nullable `durationSec`, and validates parameters against the target
+catalog exercise's measurement. Changing `exerciseId` replaces the exercise,
+clears its old notes, and stores the validated parameters atomically; the same
+exercise ID preserves notes. Unknown target exercises throw `ServiceError` with
+code `EXERCISE_NOT_FOUND`. Attempting to set a 1RM on a duration exercise fails
+with `ServiceError` code `UNSUPPORTED_MEASUREMENT`.
 
 ## Exercise ranking
 

@@ -670,6 +670,7 @@ final class WorkoutBridgeTests: XCTestCase {
             planId: planId,
             dayIndex: 0,
             position: 0,
+            exerciseId: target.exerciseId,
             sets: 5,
             reps: 8,
             restSec: 120,
@@ -692,7 +693,7 @@ final class WorkoutBridgeTests: XCTestCase {
         XCTAssertEqual(after.days[0].exercises[1].sets, before.days[0].exercises[1].sets)
 
         let cleared = try await bridge.updatePlanExerciseAsync(
-            planId: planId, dayIndex: 0, position: 0, sets: 4, reps: 10, restSec: 90, weightKg: nil
+            planId: planId, dayIndex: 0, position: 0, exerciseId: target.exerciseId, sets: 4, reps: 10, restSec: 90, weightKg: nil
         )
         XCTAssertTrue(cleared)
         let clearedPlanValue = try await bridge.getPlanAsync(id: planId)
@@ -720,6 +721,7 @@ final class WorkoutBridgeTests: XCTestCase {
                     planId: planId,
                     dayIndex: 0,
                     position: 0,
+                    exerciseId: target.exerciseId,
                     sets: sets,
                     reps: reps,
                     restSec: restSec,
@@ -729,15 +731,15 @@ final class WorkoutBridgeTests: XCTestCase {
         }
 
         let missingDay = try await bridge.updatePlanExerciseAsync(
-            planId: planId, dayIndex: 99, position: 0, sets: 4, reps: 10, restSec: 60, weightKg: nil
+            planId: planId, dayIndex: 99, position: 0, exerciseId: target.exerciseId, sets: 4, reps: 10, restSec: 60, weightKg: nil
         )
         XCTAssertFalse(missingDay)
         let missingPosition = try await bridge.updatePlanExerciseAsync(
-            planId: planId, dayIndex: 0, position: 99, sets: 4, reps: 10, restSec: 60, weightKg: nil
+            planId: planId, dayIndex: 0, position: 99, exerciseId: target.exerciseId, sets: 4, reps: 10, restSec: 60, weightKg: nil
         )
         XCTAssertFalse(missingPosition)
         let missingPlan = try await bridge.updatePlanExerciseAsync(
-            planId: 999_999, dayIndex: 0, position: 0, sets: 4, reps: 10, restSec: 60, weightKg: nil
+            planId: 999_999, dayIndex: 0, position: 0, exerciseId: target.exerciseId, sets: 4, reps: 10, restSec: 60, weightKg: nil
         )
         XCTAssertFalse(missingPlan)
 
@@ -745,6 +747,50 @@ final class WorkoutBridgeTests: XCTestCase {
         let unchanged = try XCTUnwrap(unchangedPlan)
         XCTAssertEqual(unchanged.days[0].exercises[0].sets, 4)
         XCTAssertEqual(unchanged.days[0].exercises[0].reps, 10)
+
+        let catalog = try await bridge.listExercisesAsync(filter: nil)
+        let replacement = try XCTUnwrap(
+            catalog.first {
+                $0.exerciseId != target.exerciseId && $0.measurement == .duration
+            }
+        )
+        let replaced = try await bridge.updatePlanExerciseAsync(
+            planId: planId,
+            dayIndex: 0,
+            position: 0,
+            exerciseId: replacement.exerciseId,
+            sets: 3,
+            reps: nil,
+            durationSec: NSNumber(value: 40),
+            restSec: 60,
+            weightKg: nil
+        )
+        XCTAssertTrue(replaced)
+        let replacedPlanValue = try await bridge.getPlanAsync(id: planId)
+        let replacedPlan = try XCTUnwrap(replacedPlanValue)
+        let replacedExercise = replacedPlan.days[0].exercises[0]
+        XCTAssertEqual(replacedExercise.exerciseId, replacement.exerciseId)
+        XCTAssertEqual(replacedExercise.exerciseName, replacement.name)
+        XCTAssertEqual(replacedExercise.measurement, .duration)
+        XCTAssertEqual(replacedExercise.sets, 3)
+        XCTAssertEqual(replacedExercise.reps, 0)
+        XCTAssertEqual(replacedExercise.durationSec?.intValue, 40)
+        XCTAssertEqual(replacedExercise.restSec, 60)
+        XCTAssertNil(replacedExercise.weightKg)
+
+        await assertBridgeError(.exerciseNotFound) {
+            _ = try await self.bridge.updatePlanExerciseAsync(
+                planId: planId,
+                dayIndex: 0,
+                position: 0,
+                exerciseId: 999_999,
+                sets: 3,
+                reps: nil,
+                durationSec: NSNumber(value: 30),
+                restSec: 60,
+                weightKg: nil
+            )
+        }
     }
 
     func testUpdateDurationPlanExercise() async throws {
@@ -759,20 +805,24 @@ final class WorkoutBridgeTests: XCTestCase {
         let before = try XCTUnwrap(beforePlan)
         var targetDay: Int?
         var targetPosition: Int?
+        var targetExerciseId: Int64?
         for day in before.days {
             if let entry = day.exercises.first(where: { $0.measurement == .duration }) {
                 targetDay = day.dayIndex
                 targetPosition = Int(entry.position)
+                targetExerciseId = entry.exerciseId
                 break
             }
         }
         let dayIndex = try XCTUnwrap(targetDay)
         let position = try XCTUnwrap(targetPosition)
+        let exerciseId = try XCTUnwrap(targetExerciseId)
 
         let updated = try await bridge.updatePlanExerciseAsync(
             planId: planId,
             dayIndex: dayIndex,
             position: position,
+            exerciseId: exerciseId,
             sets: 3,
             reps: nil,
             durationSec: NSNumber(value: 50),
@@ -796,6 +846,7 @@ final class WorkoutBridgeTests: XCTestCase {
                     planId: planId,
                     dayIndex: dayIndex,
                     position: position,
+                    exerciseId: exerciseId,
                     sets: 3,
                     reps: nil,
                     durationSec: NSNumber(value: duration),
@@ -809,6 +860,7 @@ final class WorkoutBridgeTests: XCTestCase {
                 planId: planId,
                 dayIndex: dayIndex,
                 position: position,
+                exerciseId: exerciseId,
                 sets: 3,
                 reps: 10,
                 durationSec: NSNumber(value: 45),
@@ -821,6 +873,7 @@ final class WorkoutBridgeTests: XCTestCase {
                 planId: planId,
                 dayIndex: dayIndex,
                 position: position,
+                exerciseId: exerciseId,
                 sets: 3,
                 reps: nil,
                 durationSec: NSNumber(value: 45),
@@ -833,6 +886,7 @@ final class WorkoutBridgeTests: XCTestCase {
                 planId: planId,
                 dayIndex: 0,
                 position: 0,
+                exerciseId: exerciseId,
                 sets: 3,
                 reps: 10,
                 durationSec: NSNumber(value: 45),
@@ -1138,6 +1192,7 @@ private extension WorkoutBridge {
         planId: Int64,
         dayIndex: Int,
         position: Int,
+        exerciseId: Int64,
         sets: Int,
         reps: Int?,
         durationSec: NSNumber? = nil,
@@ -1149,6 +1204,7 @@ private extension WorkoutBridge {
                 planId: planId,
                 dayIndex: dayIndex,
                 position: position,
+                exerciseId: exerciseId,
                 sets: sets,
                 reps: reps.map { NSNumber(value: $0) },
                 durationSec: durationSec,

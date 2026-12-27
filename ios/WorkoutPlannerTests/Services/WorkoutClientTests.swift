@@ -112,6 +112,100 @@ final class WorkoutClientTests: XCTestCase {
         XCTAssertTrue(profilesAfterDelete.isEmpty)
     }
 
+    func testUpdatePlanExerciseReplacesExercise() async throws {
+        var form = ProfileFormData()
+        form.name = "Замена"
+        form.goal = .strength
+        form.frequency = .days3
+        let profileId = try await client.saveProfile(form)
+        let generated = try await client.generatePlan(profileId: profileId, focus: .none)
+        let planId = try await client.saveGeneratedPlan(
+            generated,
+            profileId: profileId,
+            name: "План для замены",
+            isActive: true,
+            notes: ""
+        )
+        let initialPlanValue = try await client.getPlan(id: planId)
+        let initialPlan = try XCTUnwrap(initialPlanValue)
+        let target = try XCTUnwrap(initialPlan.days.first?.exercises.first)
+        let catalog = try await client.listExercises(filter: nil)
+        let durationExercise = try XCTUnwrap(
+            catalog.first { $0.id != target.exerciseId && $0.isDurationBased }
+        )
+        let repsExercise = try XCTUnwrap(
+            catalog.first { $0.id != durationExercise.id && !$0.isDurationBased }
+        )
+
+        let replacedWithDuration = try await client.updatePlanExercise(
+            planId: planId,
+            dayIndex: 0,
+            position: target.position,
+            exerciseId: durationExercise.id,
+            sets: 4,
+            reps: nil,
+            durationSec: 40,
+            restSec: 75,
+            weightKg: nil
+        )
+        XCTAssertTrue(replacedWithDuration)
+        let durationPlanValue = try await client.getPlan(id: planId)
+        let durationPlan = try XCTUnwrap(durationPlanValue)
+        let durationResult = try XCTUnwrap(
+            durationPlan.exercise(dayIndex: 0, position: target.position)
+        )
+        XCTAssertEqual(durationResult.exerciseId, durationExercise.id)
+        XCTAssertEqual(durationResult.exerciseName, durationExercise.name)
+        XCTAssertEqual(durationResult.measurement, .duration)
+        XCTAssertEqual(durationResult.sets, 4)
+        XCTAssertEqual(durationResult.reps, 0)
+        XCTAssertEqual(durationResult.durationSec, 40)
+        XCTAssertEqual(durationResult.restSec, 75)
+        XCTAssertNil(durationResult.weightKg)
+
+        let replacedWithReps = try await client.updatePlanExercise(
+            planId: planId,
+            dayIndex: 0,
+            position: target.position,
+            exerciseId: repsExercise.id,
+            sets: 3,
+            reps: 12,
+            durationSec: nil,
+            restSec: 90,
+            weightKg: 20
+        )
+        XCTAssertTrue(replacedWithReps)
+        let repsPlanValue = try await client.getPlan(id: planId)
+        let repsPlan = try XCTUnwrap(repsPlanValue)
+        let repsResult = try XCTUnwrap(
+            repsPlan.exercise(dayIndex: 0, position: target.position)
+        )
+        XCTAssertEqual(repsResult.exerciseId, repsExercise.id)
+        XCTAssertEqual(repsResult.exerciseName, repsExercise.name)
+        XCTAssertEqual(repsResult.measurement, .reps)
+        XCTAssertEqual(repsResult.sets, 3)
+        XCTAssertEqual(repsResult.reps, 12)
+        XCTAssertNil(repsResult.durationSec)
+        XCTAssertEqual(repsResult.weightKg, 20)
+
+        do {
+            _ = try await client.updatePlanExercise(
+                planId: planId,
+                dayIndex: 0,
+                position: target.position,
+                exerciseId: 999_999,
+                sets: 3,
+                reps: 12,
+                durationSec: nil,
+                restSec: 90,
+                weightKg: nil
+            )
+            XCTFail("Expected exercise not found error")
+        } catch let error as WorkoutError {
+            XCTAssertEqual(error, .exerciseNotFound)
+        }
+    }
+
     func testGenerationPlanEditingAndErrors() async throws {
         var form = ProfileFormData()
         form.name = "Сила"
@@ -174,6 +268,7 @@ final class WorkoutClientTests: XCTestCase {
             planId: planId,
             dayIndex: 0,
             position: 0,
+            exerciseId: target.exerciseId,
             sets: 5,
             reps: 3,
             durationSec: nil,
@@ -198,6 +293,7 @@ final class WorkoutClientTests: XCTestCase {
             planId: planId,
             dayIndex: 99,
             position: 0,
+            exerciseId: target.exerciseId,
             sets: 3,
             reps: 8,
             durationSec: nil,
@@ -235,6 +331,7 @@ final class WorkoutClientTests: XCTestCase {
             planId: durationPlanId,
             dayIndex: durationDay.dayIndex,
             position: editedDuration.position,
+            exerciseId: editedDuration.exerciseId,
             sets: 3,
             reps: nil,
             durationSec: 50,
@@ -257,6 +354,7 @@ final class WorkoutClientTests: XCTestCase {
                 planId: planId,
                 dayIndex: 0,
                 position: 0,
+                exerciseId: target.exerciseId,
                 sets: 0,
                 reps: 8,
                 durationSec: nil,
@@ -408,6 +506,7 @@ final class WorkoutClientTests: XCTestCase {
             planId: planId,
             dayIndex: 0,
             position: 0,
+            exerciseId: 1,
             sets: 5,
             reps: 6,
             durationSec: nil,
@@ -422,6 +521,50 @@ final class WorkoutClientTests: XCTestCase {
         XCTAssertEqual(exercise.reps, 6)
         XCTAssertEqual(exercise.restSec, 90)
         XCTAssertNil(exercise.weightKg)
+
+        let benchPress = try XCTUnwrap(exercises.first { $0.id == 3 })
+        let replaced = try await mock.updatePlanExercise(
+            planId: planId,
+            dayIndex: 0,
+            position: 0,
+            exerciseId: benchPress.id,
+            sets: 3,
+            reps: 12,
+            durationSec: nil,
+            restSec: 60,
+            weightKg: 35
+        )
+        XCTAssertTrue(replaced)
+        let replacedPlanValue = try await mock.getPlan(id: planId)
+        let replacedPlan = try XCTUnwrap(replacedPlanValue)
+        let replacedExercise = try XCTUnwrap(replacedPlan.days.first?.exercises.first)
+        XCTAssertEqual(replacedExercise.exerciseId, benchPress.id)
+        XCTAssertEqual(replacedExercise.exerciseName, benchPress.name)
+        XCTAssertEqual(replacedExercise.measurement, .reps)
+        XCTAssertEqual(replacedExercise.sets, 3)
+        XCTAssertEqual(replacedExercise.reps, 12)
+        XCTAssertEqual(replacedExercise.restSec, 60)
+        XCTAssertEqual(replacedExercise.weightKg, 35)
+
+        do {
+            _ = try await mock.updatePlanExercise(
+                planId: planId,
+                dayIndex: 0,
+                position: 0,
+                exerciseId: 999_999,
+                sets: 3,
+                reps: 12,
+                durationSec: nil,
+                restSec: 60,
+                weightKg: nil
+            )
+            XCTFail("Expected exercise not found error")
+        } catch let error as WorkoutError {
+            XCTAssertEqual(error, .exerciseNotFound)
+        }
+        let unchangedAfterErrorValue = try await mock.getPlan(id: planId)
+        let unchangedAfterError = try XCTUnwrap(unchangedAfterErrorValue)
+        XCTAssertEqual(unchangedAfterError.days.first?.exercises.first?.exerciseId, benchPress.id)
 
         let deleted = try await mock.deletePlan(id: planId)
         XCTAssertTrue(deleted)
@@ -459,6 +602,7 @@ final class WorkoutClientTests: XCTestCase {
             planId: durationPlanId,
             dayIndex: 0,
             position: 0,
+            exerciseId: plank.id,
             sets: 3,
             reps: nil,
             durationSec: 45,
@@ -489,6 +633,7 @@ final class WorkoutClientTests: XCTestCase {
                     planId: durationPlanId,
                     dayIndex: 0,
                     position: 0,
+                    exerciseId: plank.id,
                     sets: 3,
                     reps: reps,
                     durationSec: durationSec,

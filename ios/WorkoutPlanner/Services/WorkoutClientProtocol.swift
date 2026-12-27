@@ -28,6 +28,7 @@ protocol WorkoutClientProtocol {
         planId: Int64,
         dayIndex: Int,
         position: Int,
+        exerciseId: Int64,
         sets: Int,
         reps: Int?,
         durationSec: Int?,

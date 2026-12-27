@@ -262,6 +262,7 @@ final class MockWorkoutClient: WorkoutClientProtocol {
         planId: Int64,
         dayIndex: Int,
         position: Int,
+        exerciseId: Int64,
         sets: Int,
         reps: Int?,
         durationSec: Int?,
@@ -281,11 +282,16 @@ final class MockWorkoutClient: WorkoutClientProtocol {
             return false
         }
 
-        var exercises = day.exercises
-        let target = exercises[exerciseSlot]
-        let catalogExercise = self.exercises.first(where: { $0.id == target.exerciseId })
-        let measurement = catalogExercise?.measurement ?? target.measurement
+        guard let catalogExercise = exercises.first(where: { $0.id == exerciseId }) else {
+            throw WorkoutError.exerciseNotFound
+        }
+        let target = day.exercises[exerciseSlot]
+        let isReplacement = catalogExercise.id != target.exerciseId
+        let exerciseName = isReplacement ? catalogExercise.name : target.exerciseName
+        let notes = isReplacement ? "" : target.notes
+        let measurement = catalogExercise.measurement
 
+        var exercises = day.exercises
         let updatedExercise: PlanExerciseInfo
         if measurement == .duration {
             guard let durationSec, (1...3600).contains(durationSec) else {
@@ -296,13 +302,13 @@ final class MockWorkoutClient: WorkoutClientProtocol {
             }
             updatedExercise = PlanExerciseInfo(
                 position: target.position,
-                exerciseId: target.exerciseId,
-                exerciseName: target.exerciseName,
+                exerciseId: catalogExercise.id,
+                exerciseName: exerciseName,
                 sets: sets,
                 reps: 0,
                 restSec: restSec,
                 weightKg: nil,
-                notes: target.notes,
+                notes: notes,
                 measurement: .duration,
                 durationSec: durationSec
             )
@@ -317,13 +323,13 @@ final class MockWorkoutClient: WorkoutClientProtocol {
             }
             updatedExercise = PlanExerciseInfo(
                 position: target.position,
-                exerciseId: target.exerciseId,
-                exerciseName: target.exerciseName,
+                exerciseId: catalogExercise.id,
+                exerciseName: exerciseName,
                 sets: sets,
                 reps: reps,
                 restSec: restSec,
                 weightKg: weightKg,
-                notes: target.notes,
+                notes: notes,
                 measurement: .reps,
                 durationSec: nil
             )

@@ -216,7 +216,8 @@ int64_t WorkoutService::saveGeneratedPlan(const core::UserProfile& profile,
 }
 
 bool WorkoutService::updatePlanExercise(int64_t planId, int dayIndex, int position,
-                                        int sets, std::optional<int> reps,
+                                        core::ExerciseId exerciseId, int sets,
+                                        std::optional<int> reps,
                                         std::optional<int> durationSec, int restSec,
                                         std::optional<double> weightKg) {
     validateSetsAndRest(sets, restSec);
@@ -244,14 +245,18 @@ bool WorkoutService::updatePlanExercise(int64_t planId, int dayIndex, int positi
     }
 
     const std::optional<core::Exercise> exercise =
-        exercises_.findById(exerciseIt->exerciseId);
+        exercises_.findById(exerciseId);
     if (!exercise) {
         throw ServiceError(
             "EXERCISE_NOT_FOUND",
-            "Exercise " + std::to_string(exerciseIt->exerciseId) + " not found");
+            "Exercise " + std::to_string(exerciseId) + " not found");
     }
     validateExerciseParameters(exercise->getMeasurement(), reps, durationSec, weightKg);
 
+    if (exerciseIt->exerciseId != exercise->getId()) {
+        exerciseIt->exerciseId = exercise->getId();
+        exerciseIt->notes.clear();
+    }
     exerciseIt->sets = sets;
     exerciseIt->restSec = restSec;
     if (exercise->isDurationBased()) {

@@ -153,8 +153,13 @@ Duration-based exercises never prompt for reps or weight. Existing weights are
 shown with `≈` as approximate guidance; manual changes and clearing remain
 allowed.
 
-The UI validates ranges before calling `WorkoutService::updatePlanExercise`
-and keeps the existing database layer unchanged.
+The console UI edits parameters of the existing exercise. The iOS editor can
+also replace the exercise from the full catalog and saves its ID with the
+updated parameters. `WorkoutService::updatePlanExercise` accepts the target
+exercise ID, validates parameters against that exercise's measurement, and
+clears notes when the exercise changes. The database layer is unchanged.
+
+The UI validates ranges before calling `WorkoutService::updatePlanExercise`.
 
 ## Error handling
 

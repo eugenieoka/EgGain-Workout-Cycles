@@ -25,7 +25,8 @@ core is exposed through a Russian-language console UI and an iOS SwiftUI app.
   weight/1RM, while timed, cardio, and mobility exercises use duration only.
 - Weekly plan generation with specialization focus, warmup and cooldown
   recommendations, and day composition.
-- Saved plans with review, editing, activation, and deletion.
+- Saved plans with review, exercise editing and replacement in the iOS app,
+  activation, and deletion.
 - Shared C++ service layer used by both the console and iOS interfaces.
 
 ## Requirements

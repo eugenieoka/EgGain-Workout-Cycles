@@ -9,8 +9,9 @@ final class PlanExerciseEditorViewModel {
     let planId: Int64
     let dayIndex: Int
     let position: Int
-    let exerciseName: String
-    let measurement: ExerciseMeasurement
+    private(set) var selectedExerciseId: Int64
+    private(set) var exerciseName: String
+    private(set) var measurement: ExerciseMeasurement
 
     var sets: Int
     var reps: Int
@@ -31,22 +32,44 @@ final class PlanExerciseEditorViewModel {
         exercise: PlanExerciseInfo,
         client: WorkoutClientProtocol
     ) {
+        let initialMeasurement = exercise.measurement
         self.planId = planId
         self.dayIndex = dayIndex
         self.client = client
         position = exercise.position
+        selectedExerciseId = exercise.exerciseId
         exerciseName = ExerciseCatalog.localizedName(for: exercise.exerciseName)
-        measurement = exercise.measurement
+        measurement = initialMeasurement
         sets = exercise.sets
         reps = exercise.reps
         durationSec = exercise.durationSec ?? 30
         restSec = exercise.restSec
-        if measurement == .reps, let existingWeight = exercise.weightKg {
+        if initialMeasurement == .reps, let existingWeight = exercise.weightKg {
             usesWeight = true
             weightKg = existingWeight
         } else {
             usesWeight = false
             weightKg = 0
+        }
+    }
+
+    func selectExercise(_ exercise: Exercise) {
+        guard exercise.id != selectedExerciseId else {
+            return
+        }
+
+        let measurementChanged = exercise.measurement != measurement
+        selectedExerciseId = exercise.id
+        exerciseName = ExerciseCatalog.localizedName(for: exercise.name)
+        measurement = exercise.measurement
+        usesWeight = false
+        weightKg = 0
+        if measurementChanged {
+            if measurement == .duration {
+                durationSec = 30
+            } else {
+                reps = 10
+            }
         }
     }
 
@@ -99,6 +122,7 @@ final class PlanExerciseEditorViewModel {
                 planId: planId,
                 dayIndex: dayIndex,
                 position: position,
+                exerciseId: selectedExerciseId,
                 sets: sets,
                 reps: repsValue,
                 durationSec: durationValue,

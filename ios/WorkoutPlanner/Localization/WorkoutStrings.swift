@@ -176,6 +176,7 @@ enum WorkoutStrings {
     static let deletePlanTitle = "Удалить план?"
     static let deletePlanMessage = "План будет удалён без возможности восстановления."
     static let editPlanExerciseTitle = "Редактировать упражнение"
+    static let planExercisePickerTitle = "Выбрать упражнение"
     static let planExerciseParametersSectionTitle = "Параметры упражнения"
     static let setsField = "Подходы"
     static let repsField = "Повторения"

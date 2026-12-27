@@ -708,6 +708,7 @@ WPPlanInfo *ToWPPlanInfo(const workout::app::PlanInfo& plan) {
 - (void)updatePlanExerciseForPlanId:(int64_t)planId
                            dayIndex:(NSInteger)dayIndex
                            position:(NSInteger)position
+                         exerciseId:(int64_t)exerciseId
                                sets:(NSInteger)sets
                                reps:(nullable NSNumber *)reps
                         durationSec:(nullable NSNumber *)durationSec
@@ -731,6 +732,7 @@ WPPlanInfo *ToWPPlanInfo(const workout::app::PlanInfo& plan) {
             }
             updated = self->_service->updatePlanExercise(
                 planId, static_cast<int>(dayIndex), static_cast<int>(position),
+                static_cast<workout::core::ExerciseId>(exerciseId),
                 static_cast<int>(sets), repsValue, durationValue,
                 static_cast<int>(restSec), weight);
         });

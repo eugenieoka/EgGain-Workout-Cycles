@@ -250,6 +250,180 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
         XCTAssertFalse(durationEditor.isSaving)
     }
 
+    func testSelectExercisePreservesParametersAndResetsWeight() async throws {
+        let catalog = try await makeClient().listExercises(filter: nil)
+        let benchPress = try XCTUnwrap(catalog.first { $0.id == 3 })
+        let squat = try XCTUnwrap(catalog.first { $0.id == 1 })
+        let plan = makeSamplePlan(
+            sets: 5,
+            reps: 8,
+            restSec: 120,
+            weightKg: 50,
+            notes: "Старая заметка"
+        )
+        let mock = MockWorkoutClient(exercises: catalog, plans: [plan])
+        let editor = PlanExerciseEditorViewModel(
+            planId: plan.id,
+            dayIndex: 0,
+            exercise: plan.days[0].exercises[0],
+            client: mock
+        )
+
+        // Selecting the current exercise is a no-op.
+        editor.selectExercise(benchPress)
+        XCTAssertEqual(editor.selectedExerciseId, 3)
+        XCTAssertEqual(editor.exerciseName, "Жим лёжа")
+        XCTAssertEqual(editor.sets, 5)
+        XCTAssertEqual(editor.reps, 8)
+        XCTAssertEqual(editor.restSec, 120)
+        XCTAssertTrue(editor.usesWeight)
+        XCTAssertEqual(editor.weightKg, 50, accuracy: 0.001)
+
+        editor.selectExercise(squat)
+        XCTAssertEqual(editor.selectedExerciseId, 1)
+        XCTAssertEqual(editor.exerciseName, "Приседания со штангой")
+        XCTAssertEqual(editor.measurement, .reps)
+        XCTAssertEqual(editor.sets, 5)
+        XCTAssertEqual(editor.reps, 8)
+        XCTAssertEqual(editor.restSec, 120)
+        XCTAssertFalse(editor.usesWeight)
+        XCTAssertEqual(editor.weightKg, 0)
+
+        let saved = await editor.save()
+        XCTAssertTrue(saved)
+        XCTAssertNil(editor.errorMessage)
+
+        let storedPlanValue = try await mock.getPlan(id: plan.id)
+
+        let storedPlan = try XCTUnwrap(storedPlanValue)
+        let stored = try XCTUnwrap(storedPlan.exercise(dayIndex: 0, position: 0))
+        XCTAssertEqual(stored.exerciseId, 1)
+        XCTAssertEqual(stored.exerciseName, "Barbell Back Squat")
+        XCTAssertEqual(stored.measurement, .reps)
+        XCTAssertEqual(stored.sets, 5)
+        XCTAssertEqual(stored.reps, 8)
+        XCTAssertEqual(stored.restSec, 120)
+        XCTAssertNil(stored.weightKg)
+        XCTAssertTrue(stored.notes.isEmpty)
+    }
+
+    func testSelectExerciseChangesMeasurementAndUsesDefaults() async throws {
+        let catalog = try await makeClient().listExercises(filter: nil)
+        let plank = try XCTUnwrap(catalog.first { $0.id == 20 })
+        let bike = try XCTUnwrap(catalog.first { $0.id == 55 })
+        let squat = try XCTUnwrap(catalog.first { $0.id == 1 })
+        let plan = makeSamplePlan(
+            sets: 5,
+            reps: 8,
+            restSec: 120,
+            weightKg: 50,
+            notes: "Старая заметка"
+        )
+        let mock = MockWorkoutClient(exercises: catalog, plans: [plan])
+        let editor = PlanExerciseEditorViewModel(
+            planId: plan.id,
+            dayIndex: 0,
+            exercise: plan.days[0].exercises[0],
+            client: mock
+        )
+
+        editor.selectExercise(plank)
+        XCTAssertEqual(editor.selectedExerciseId, 20)
+        XCTAssertEqual(editor.exerciseName, "Планка")
+        XCTAssertTrue(editor.isDurationBased)
+        XCTAssertEqual(editor.sets, 5)
+        XCTAssertEqual(editor.durationSec, 30)
+        XCTAssertEqual(editor.restSec, 120)
+        XCTAssertFalse(editor.usesWeight)
+        XCTAssertEqual(editor.weightKg, 0)
+
+        editor.durationSec = 45
+        editor.selectExercise(bike)
+        XCTAssertEqual(editor.selectedExerciseId, 55)
+        XCTAssertEqual(editor.exerciseName, "Велотренажёр")
+        XCTAssertTrue(editor.isDurationBased)
+        XCTAssertEqual(editor.durationSec, 45)
+        XCTAssertEqual(editor.sets, 5)
+        XCTAssertEqual(editor.restSec, 120)
+
+        editor.selectExercise(bike)
+        XCTAssertEqual(editor.durationSec, 45)
+
+        let savedDuration = await editor.save()
+        XCTAssertTrue(savedDuration)
+        let storedDurationPlanValue = try await mock.getPlan(id: plan.id)
+        let storedDurationPlan = try XCTUnwrap(storedDurationPlanValue)
+        let storedDuration = try XCTUnwrap(
+            storedDurationPlan.exercise(dayIndex: 0, position: 0)
+        )
+        XCTAssertEqual(storedDuration.exerciseId, 55)
+        XCTAssertEqual(storedDuration.exerciseName, "Stationary Bike")
+        XCTAssertEqual(storedDuration.measurement, .duration)
+        XCTAssertEqual(storedDuration.sets, 5)
+        XCTAssertEqual(storedDuration.reps, 0)
+        XCTAssertEqual(storedDuration.durationSec, 45)
+        XCTAssertEqual(storedDuration.restSec, 120)
+        XCTAssertNil(storedDuration.weightKg)
+        XCTAssertTrue(storedDuration.notes.isEmpty)
+
+        let durationEditor = PlanExerciseEditorViewModel(
+            planId: plan.id,
+            dayIndex: 0,
+            exercise: storedDuration,
+            client: mock
+        )
+        durationEditor.selectExercise(squat)
+        XCTAssertTrue(durationEditor.isDurationBased == false)
+        XCTAssertEqual(durationEditor.selectedExerciseId, 1)
+        XCTAssertEqual(durationEditor.reps, 10)
+        XCTAssertEqual(durationEditor.sets, 5)
+        XCTAssertEqual(durationEditor.restSec, 120)
+        XCTAssertFalse(durationEditor.usesWeight)
+
+        let savedReps = await durationEditor.save()
+        XCTAssertTrue(savedReps)
+        let storedRepsPlanValue = try await mock.getPlan(id: plan.id)
+        let storedRepsPlan = try XCTUnwrap(storedRepsPlanValue)
+        let storedReps = try XCTUnwrap(storedRepsPlan.exercise(dayIndex: 0, position: 0))
+        XCTAssertEqual(storedReps.exerciseId, 1)
+        XCTAssertEqual(storedReps.measurement, .reps)
+        XCTAssertEqual(storedReps.reps, 10)
+        XCTAssertEqual(storedReps.sets, 5)
+        XCTAssertNil(storedReps.durationSec)
+        XCTAssertNil(storedReps.weightKg)
+    }
+
+    func testSelectExerciseFailureKeepsPlanUnchanged() async throws {
+        let catalog = try await makeClient().listExercises(filter: nil)
+        let benchPress = try XCTUnwrap(catalog.first { $0.id == 3 })
+        let squat = try XCTUnwrap(catalog.first { $0.id == 1 })
+        let plan = makeSamplePlan(
+            sets: 5,
+            reps: 8,
+            restSec: 120,
+            weightKg: 50,
+            notes: "Старая заметка"
+        )
+        let mock = MockWorkoutClient(exercises: [benchPress], plans: [plan])
+        let editor = PlanExerciseEditorViewModel(
+            planId: plan.id,
+            dayIndex: 0,
+            exercise: plan.days[0].exercises[0],
+            client: mock
+        )
+
+        editor.selectExercise(squat)
+        let saved = await editor.save()
+        XCTAssertFalse(saved)
+        XCTAssertEqual(editor.errorMessage, WorkoutStrings.errorExerciseNotFound)
+
+        let storedPlanValue = try await mock.getPlan(id: plan.id)
+
+        let storedPlan = try XCTUnwrap(storedPlanValue)
+        let stored = try XCTUnwrap(storedPlan.exercise(dayIndex: 0, position: 0))
+        XCTAssertEqual(stored, plan.days[0].exercises[0])
+    }
+
     func testUpdateFailuresAndErrors() async throws {
         let plan = makeSamplePlan()
         let mock = MockWorkoutClient(plans: [plan])
@@ -295,16 +469,22 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
         return try WorkoutClient(databasePath: ":memory:", dataDir: dataDir)
     }
 
-    private func makeSamplePlan() -> PlanInfo {
+    private func makeSamplePlan(
+        sets: Int = 3,
+        reps: Int = 10,
+        restSec: Int = 60,
+        weightKg: Double? = nil,
+        notes: String = ""
+    ) -> PlanInfo {
         let exercise = PlanExerciseInfo(
             position: 0,
-            exerciseId: 1,
+            exerciseId: 3,
             exerciseName: "Bench Press",
-            sets: 3,
-            reps: 10,
-            restSec: 60,
-            weightKg: nil,
-            notes: ""
+            sets: sets,
+            reps: reps,
+            restSec: restSec,
+            weightKg: weightKg,
+            notes: notes
         )
         return PlanInfo(
             id: 7,
