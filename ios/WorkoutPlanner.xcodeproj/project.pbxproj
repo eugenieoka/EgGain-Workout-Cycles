@@ -919,7 +919,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../include",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Тренировочный план";
+				INFOPLIST_KEY_CFBundleDisplayName = EgGain;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -950,7 +950,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../include",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Тренировочный план";
+				INFOPLIST_KEY_CFBundleDisplayName = EgGain;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;

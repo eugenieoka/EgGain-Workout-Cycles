@@ -30,7 +30,7 @@ public:
     using std::runtime_error::runtime_error;
 };
 
-constexpr std::string_view appTitle = "Планировщик тренировок";
+constexpr std::string_view appTitle = "EgGain — Workout Cycles";
 constexpr std::string_view goodbye = "До свидания.";
 
 constexpr std::string_view mainMenuText = R"(

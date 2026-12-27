@@ -9,7 +9,7 @@
 
 namespace {
 
-constexpr std::string_view kHelpText = R"(Планировщик тренировок — консольный интерфейс.
+constexpr std::string_view kHelpText = R"(EgGain — Workout Cycles — консольный интерфейс.
 
 Использование:
   workout_cli [--db <path>] [--data-dir <path>] [--help]

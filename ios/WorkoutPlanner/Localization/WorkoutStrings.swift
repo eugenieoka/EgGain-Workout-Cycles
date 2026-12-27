@@ -26,7 +26,7 @@ enum WorkoutStrings {
     static let validationPlanName = "Введите название плана."
     static let errorNoSelectedProfile = "Сначала выберите профиль."
 
-    static let appTitle = "Планировщик тренировок"
+    static let appTitle = "EgGain — Workout Cycles"
     static let startupErrorTitle = "Не удалось запустить приложение"
     static let errorAlertTitle = "Ошибка"
 
