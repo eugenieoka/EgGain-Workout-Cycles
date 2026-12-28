@@ -55,7 +55,7 @@ struct PlanExerciseEditorView: View {
                     )
                     Stepper(value: $viewModel.sets, in: 1...20) {
                         LabeledContent(WorkoutStrings.setsField) {
-                            Text("\(viewModel.sets)")
+                            Text(verbatim: "\(viewModel.sets)")
                         }
                     }
                     if viewModel.isDurationBased {
@@ -67,7 +67,7 @@ struct PlanExerciseEditorView: View {
                     } else {
                         Stepper(value: $viewModel.reps, in: 1...100) {
                             LabeledContent(WorkoutStrings.repsField) {
-                                Text("\(viewModel.reps)")
+                                Text(verbatim: "\(viewModel.reps)")
                             }
                         }
                     }
@@ -215,7 +215,7 @@ private struct PlanExercisePickerView: View {
                             .font(.headline)
                             .foregroundStyle(.primary)
                         Text(
-                            "\(WorkoutStrings.muscleGroupLabel(exercise.primaryMuscle)) · \(WorkoutStrings.measurementLabel(exercise.measurement))"
+                            verbatim: "\(WorkoutStrings.muscleGroupLabel(exercise.primaryMuscle)) · \(WorkoutStrings.measurementLabel(exercise.measurement))"
                         )
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

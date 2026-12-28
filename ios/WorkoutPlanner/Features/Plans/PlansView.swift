@@ -117,7 +117,7 @@ struct PlansView: View {
                 }
             }
             Text(
-                "\(WorkoutStrings.goalLabel(plan.goal)) · \(WorkoutFormat.daysPerWeek(plan.daysPerWeek))"
+                verbatim: "\(WorkoutStrings.goalLabel(plan.goal)) · \(WorkoutFormat.daysPerWeek(plan.daysPerWeek))"
             )
             .font(.subheadline)
             .foregroundStyle(.secondary)

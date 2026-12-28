@@ -62,7 +62,7 @@ struct CatalogFilterView: View {
                     ) {
                         Text(WorkoutStrings.catalogFilterAny).tag(nil as Int?)
                         ForEach(1...5, id: \.self) { value in
-                            Text("\(value)").tag(Optional(value))
+                            Text(verbatim: "\(value)").tag(Optional(value))
                         }
                     }
                     .pickerStyle(.menu)

@@ -178,7 +178,7 @@ final class MockWorkoutClient: WorkoutClientProtocol {
             }
             return GeneratedDay(
                 dayIndex: dayIndex,
-                name: "День \(dayIndex + 1)",
+                name: WorkoutStrings.planDayTitle(dayIndex: dayIndex, canonicalName: ""),
                 exercises: Array(dayExercises)
             )
         }

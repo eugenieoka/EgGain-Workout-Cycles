@@ -9,7 +9,7 @@ struct PlanRecommendationView: View {
             Text(title)
                 .font(.subheadline.weight(.semibold))
             ForEach(items, id: \.self) { item in
-                Text("• \(item)")
+                Text(verbatim: "• \(item)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

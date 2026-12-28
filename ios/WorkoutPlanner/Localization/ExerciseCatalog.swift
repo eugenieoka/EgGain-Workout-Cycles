@@ -2,318 +2,120 @@ import Foundation
 
 struct ExerciseLocalization: Hashable {
     let canonicalName: String
-    let russianName: String
-    let aliases: String
+    let slug: String
+
+    var nameKey: String { "exercise.\(slug).name" }
+    var aliasesKey: String { "exercise.\(slug).aliases" }
+
+    func name(locale: Locale? = nil) -> String {
+        Localization.string(nameKey, locale: locale)
+    }
+
+    func aliases(locale: Locale? = nil) -> String {
+        Localization.string(aliasesKey, locale: locale)
+    }
 }
 
 enum ExerciseCatalog {
     static let entries: [ExerciseLocalization] = [
-        ExerciseLocalization(
-            canonicalName: "Barbell Back Squat",
-            russianName: "Приседания со штангой",
-            aliases: "присед приседания штанга квадрицепсы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Overhead Press",
-            russianName: "Жим над головой",
-            aliases: "жим стоя жим над головой плечи дельты"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Bench Press",
-            russianName: "Жим лёжа",
-            aliases: "жим лежа грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Pull-up",
-            russianName: "Подтягивания",
-            aliases: "подтягивание турник спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Deadlift",
-            russianName: "Становая тяга",
-            aliases: "становая тяга спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Romanian Deadlift",
-            russianName: "Румынская становая тяга",
-            aliases: "румынская тяга бицепс бедра"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Front Squat",
-            russianName: "Фронтальные приседания",
-            aliases: "фронтальный присед штанга"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Bulgarian Split Squat",
-            russianName: "Болгарские выпады",
-            aliases: "болгарский выпад ноги"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Walking Lunge",
-            russianName: "Выпады с ходьбой",
-            aliases: "выпад ходьба ноги"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Leg Press",
-            russianName: "Жим ногами",
-            aliases: "жим ногами квадрицепсы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Leg Curl",
-            russianName: "Сгибание ног",
-            aliases: "бицепс бедра сгибание ног"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Leg Extension",
-            russianName: "Разгибание ног",
-            aliases: "квадрицепсы разгибание ног"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Standing Calf Raise",
-            russianName: "Подъём на носки стоя",
-            aliases: "икры носки"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Barbell Row",
-            russianName: "Тяга штанги в наклоне",
-            aliases: "тяга штанга спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Dumbbell Row",
-            russianName: "Тяга гантели в наклоне",
-            aliases: "тяга гантель спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Lat Pulldown",
-            russianName: "Тяга верхнего блока",
-            aliases: "верхний блок широчайшие спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Seated Cable Row",
-            russianName: "Тяга горизонтального блока",
-            aliases: "нижний блок тяга сидя спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Dips",
-            russianName: "Отжимания на брусьях",
-            aliases: "брусья отжимания грудь трицепс"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Push-up",
-            russianName: "Отжимания от пола",
-            aliases: "отжимания пол грудь трицепс"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Plank",
-            russianName: "Планка",
-            aliases: "планка пресс кор"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Hanging Leg Raise",
-            russianName: "Подъём ног в висе",
-            aliases: "подъем ног пресс турник"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Face Pull",
-            russianName: "Тяга к лицу",
-            aliases: "тяга к лицу задние дельты плечи"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Lateral Raise",
-            russianName: "Махи гантелями в стороны",
-            aliases: "махи гантели средние дельты плечи"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Dumbbell Bicep Curl",
-            russianName: "Сгибание рук с гантелями",
-            aliases: "бицепс сгибание рук гантели"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Triceps Pushdown",
-            russianName: "Разгибание рук на блоке",
-            aliases: "трицепс разгибание рук блок"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Treadmill Run",
-            russianName: "Бег на дорожке",
-            aliases: "бег дорожка кардио"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Rowing Machine",
-            russianName: "Гребной тренажёр",
-            aliases: "гребля тренажер кардио"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Dumbbell Bench Press",
-            russianName: "Жим гантелей лёжа",
-            aliases: "жим гантели лежа грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Incline Dumbbell Press",
-            russianName: "Жим гантелей на наклонной скамье",
-            aliases: "жим гантели наклонная скамья грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Dumbbell Shoulder Press",
-            russianName: "Жим гантелей стоя",
-            aliases: "жим гантели плечи дельты"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Machine Chest Press",
-            russianName: "Жим в тренажёре на грудь",
-            aliases: "жим тренажер грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Cable Fly",
-            russianName: "Сведения в кроссовере",
-            aliases: "сведения блок кроссовер грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Chin-up",
-            russianName: "Подтягивания обратным хватом",
-            aliases: "подтягивание обратный хват бицепс спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Goblet Squat",
-            russianName: "Приседания гоблет",
-            aliases: "гоблет присед гантель квадрицепсы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Barbell Hip Thrust",
-            russianName: "Ягодичный мост со штангой",
-            aliases: "ягодичный мост штанга ягодицы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Incline Barbell Bench Press",
-            russianName: "Жим штанги лёжа на наклонной скамье",
-            aliases: "жим штанга наклонная скамья грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Decline Bench Press",
-            russianName: "Жим штанги лёжа на скамье с отрицательным наклоном",
-            aliases: "жим лежа обратный наклон грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Chest-Supported Dumbbell Row",
-            russianName: "Тяга гантелей лёжа на скамье с опорой",
-            aliases: "тяга гантели скамья опора спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Straight-Arm Pulldown",
-            russianName: "Пуловер на верхнем блоке",
-            aliases: "пуловер тяга прямыми руками блок широчайшие спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Inverted Row",
-            russianName: "Австралийские подтягивания",
-            aliases: "горизонтальные подтягивания инвертированная тяга спина"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Arnold Press",
-            russianName: "Жим Арнольда",
-            aliases: "жим арнольда гантели плечи дельты"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Rear Delt Fly",
-            russianName: "Разведение гантелей в наклоне на задние дельты",
-            aliases: "разведение задние дельты махи плечи"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Dumbbell Hammer Curl",
-            russianName: "Молотковые сгибания рук с гантелями",
-            aliases: "молоток молотковые бицепс гантели сгибание рук"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Barbell Preacher Curl",
-            russianName: "Сгибание рук со штангой на скамье Скотта",
-            aliases: "скамья скотта бицепс штанга сгибание рук"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Close-Grip Bench Press",
-            russianName: "Жим лёжа узким хватом",
-            aliases: "жим лежа узкий хват трицепс грудь"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Skull Crusher",
-            russianName: "Французский жим лёжа",
-            aliases: "французский жим трицепс штанга"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Bilateral Dumbbell Wrist Curl",
-            russianName: "Сгибание запястий с гантелями",
-            aliases: "кисти запястья предплечья сгибание гантели"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Hack Squat",
-            russianName: "Гакк-приседания",
-            aliases: "гакк присед тренажер квадрицепсы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Sumo Deadlift",
-            russianName: "Становая тяга сумо",
-            aliases: "сумо становая тяга штанга ягодицы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Seated Leg Curl",
-            russianName: "Сгибание ног сидя",
-            aliases: "бицепс бедра сгибание ног тренажер сидя"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Seated Calf Raise",
-            russianName: "Подъём на носки сидя",
-            aliases: "икры носки сидя тренажер"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Step Ups",
-            russianName: "Зашагивания на платформу",
-            aliases: "зашагивания платформа ноги"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Side Plank",
-            russianName: "Боковая планка",
-            aliases: "планка боковая пресс кор косые"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Machine Back Extension",
-            russianName: "Разгибание спины в тренажёре",
-            aliases: "разгибание спины тренажер поясница"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Stationary Bike",
-            russianName: "Велотренажёр",
-            aliases: "велотренажер кардио ноги"
-        ),
-        ExerciseLocalization(
-            canonicalName: "90/90 Hold",
-            russianName: "Удержание 90/90",
-            aliases: "90/90 удержание мобильность бедра ягодицы"
-        ),
-        ExerciseLocalization(
-            canonicalName: "Cat-Cow",
-            russianName: "Кошка-корова",
-            aliases: "кошка корова мобильность спина разминка"
-        ),
-        ExerciseLocalization(
-            canonicalName: "World's Greatest Stretch",
-            russianName: "Лучшая растяжка",
-            aliases: "растяжка мобильность разминка выпад скручивание"
-        ),
+        ExerciseLocalization(canonicalName: "Barbell Back Squat", slug: "barbell_back_squat"),
+        ExerciseLocalization(canonicalName: "Overhead Press", slug: "overhead_press"),
+        ExerciseLocalization(canonicalName: "Bench Press", slug: "bench_press"),
+        ExerciseLocalization(canonicalName: "Pull-up", slug: "pull_up"),
+        ExerciseLocalization(canonicalName: "Deadlift", slug: "deadlift"),
+        ExerciseLocalization(canonicalName: "Romanian Deadlift", slug: "romanian_deadlift"),
+        ExerciseLocalization(canonicalName: "Front Squat", slug: "front_squat"),
+        ExerciseLocalization(canonicalName: "Bulgarian Split Squat", slug: "bulgarian_split_squat"),
+        ExerciseLocalization(canonicalName: "Walking Lunge", slug: "walking_lunge"),
+        ExerciseLocalization(canonicalName: "Leg Press", slug: "leg_press"),
+        ExerciseLocalization(canonicalName: "Leg Curl", slug: "leg_curl"),
+        ExerciseLocalization(canonicalName: "Leg Extension", slug: "leg_extension"),
+        ExerciseLocalization(canonicalName: "Standing Calf Raise", slug: "standing_calf_raise"),
+        ExerciseLocalization(canonicalName: "Barbell Row", slug: "barbell_row"),
+        ExerciseLocalization(canonicalName: "Dumbbell Row", slug: "dumbbell_row"),
+        ExerciseLocalization(canonicalName: "Lat Pulldown", slug: "lat_pulldown"),
+        ExerciseLocalization(canonicalName: "Seated Cable Row", slug: "seated_cable_row"),
+        ExerciseLocalization(canonicalName: "Dips", slug: "dips"),
+        ExerciseLocalization(canonicalName: "Push-up", slug: "push_up"),
+        ExerciseLocalization(canonicalName: "Plank", slug: "plank"),
+        ExerciseLocalization(canonicalName: "Hanging Leg Raise", slug: "hanging_leg_raise"),
+        ExerciseLocalization(canonicalName: "Face Pull", slug: "face_pull"),
+        ExerciseLocalization(canonicalName: "Lateral Raise", slug: "lateral_raise"),
+        ExerciseLocalization(canonicalName: "Dumbbell Bicep Curl", slug: "dumbbell_bicep_curl"),
+        ExerciseLocalization(canonicalName: "Triceps Pushdown", slug: "triceps_pushdown"),
+        ExerciseLocalization(canonicalName: "Treadmill Run", slug: "treadmill_run"),
+        ExerciseLocalization(canonicalName: "Rowing Machine", slug: "rowing_machine"),
+        ExerciseLocalization(canonicalName: "Dumbbell Bench Press", slug: "dumbbell_bench_press"),
+        ExerciseLocalization(canonicalName: "Incline Dumbbell Press", slug: "incline_dumbbell_press"),
+        ExerciseLocalization(canonicalName: "Dumbbell Shoulder Press", slug: "dumbbell_shoulder_press"),
+        ExerciseLocalization(canonicalName: "Machine Chest Press", slug: "machine_chest_press"),
+        ExerciseLocalization(canonicalName: "Cable Fly", slug: "cable_fly"),
+        ExerciseLocalization(canonicalName: "Chin-up", slug: "chin_up"),
+        ExerciseLocalization(canonicalName: "Goblet Squat", slug: "goblet_squat"),
+        ExerciseLocalization(canonicalName: "Barbell Hip Thrust", slug: "barbell_hip_thrust"),
+        ExerciseLocalization(canonicalName: "Incline Barbell Bench Press", slug: "incline_barbell_bench_press"),
+        ExerciseLocalization(canonicalName: "Decline Bench Press", slug: "decline_bench_press"),
+        ExerciseLocalization(canonicalName: "Chest-Supported Dumbbell Row", slug: "chest_supported_dumbbell_row"),
+        ExerciseLocalization(canonicalName: "Straight-Arm Pulldown", slug: "straight_arm_pulldown"),
+        ExerciseLocalization(canonicalName: "Inverted Row", slug: "inverted_row"),
+        ExerciseLocalization(canonicalName: "Arnold Press", slug: "arnold_press"),
+        ExerciseLocalization(canonicalName: "Rear Delt Fly", slug: "rear_delt_fly"),
+        ExerciseLocalization(canonicalName: "Dumbbell Hammer Curl", slug: "dumbbell_hammer_curl"),
+        ExerciseLocalization(canonicalName: "Barbell Preacher Curl", slug: "barbell_preacher_curl"),
+        ExerciseLocalization(canonicalName: "Close-Grip Bench Press", slug: "close_grip_bench_press"),
+        ExerciseLocalization(canonicalName: "Skull Crusher", slug: "skull_crusher"),
+        ExerciseLocalization(canonicalName: "Bilateral Dumbbell Wrist Curl", slug: "bilateral_dumbbell_wrist_curl"),
+        ExerciseLocalization(canonicalName: "Hack Squat", slug: "hack_squat"),
+        ExerciseLocalization(canonicalName: "Sumo Deadlift", slug: "sumo_deadlift"),
+        ExerciseLocalization(canonicalName: "Seated Leg Curl", slug: "seated_leg_curl"),
+        ExerciseLocalization(canonicalName: "Seated Calf Raise", slug: "seated_calf_raise"),
+        ExerciseLocalization(canonicalName: "Step Ups", slug: "step_ups"),
+        ExerciseLocalization(canonicalName: "Side Plank", slug: "side_plank"),
+        ExerciseLocalization(canonicalName: "Machine Back Extension", slug: "machine_back_extension"),
+        ExerciseLocalization(canonicalName: "Stationary Bike", slug: "stationary_bike"),
+        ExerciseLocalization(canonicalName: "90/90 Hold", slug: "90_90_hold"),
+        ExerciseLocalization(canonicalName: "Cat-Cow", slug: "cat_cow"),
+        ExerciseLocalization(canonicalName: "World's Greatest Stretch", slug: "world_s_greatest_stretch"),
     ]
 
     private static let entriesByCanonicalName: [String: ExerciseLocalization] = Dictionary(
         uniqueKeysWithValues: entries.map { ($0.canonicalName, $0) }
     )
 
+    private static let searchableTextByCanonicalName: [String: [String]] = Dictionary(
+        uniqueKeysWithValues: entries.map { entry in
+            var candidates = [entry.canonicalName]
+            for language in AppLanguage.allCases {
+                let locale = language.locale
+                candidates.append(entry.name(locale: locale))
+                candidates.append(entry.aliases(locale: locale))
+            }
+            return (entry.canonicalName, candidates.map(normalize))
+        }
+    )
+
     static func localizedName(for canonicalName: String) -> String {
-        entriesByCanonicalName[canonicalName]?.russianName ?? canonicalName
+        localizedName(for: canonicalName, locale: nil)
+    }
+
+    static func localizedName(for canonicalName: String, locale: Locale?) -> String {
+        entriesByCanonicalName[canonicalName]?.name(locale: locale) ?? canonicalName
     }
 
     static func localizedName(for exercise: Exercise) -> String {
         localizedName(for: exercise.name)
     }
 
+    static func localizedName(for exercise: Exercise, locale: Locale?) -> String {
+        localizedName(for: exercise.name, locale: locale)
+    }
+
     static func aliases(for canonicalName: String) -> String {
-        entriesByCanonicalName[canonicalName]?.aliases ?? ""
+        aliases(for: canonicalName, locale: nil)
+    }
+
+    static func aliases(for canonicalName: String, locale: Locale?) -> String {
+        entriesByCanonicalName[canonicalName]?.aliases(locale: locale) ?? ""
     }
 
     static func matches(canonicalName: String, query: String) -> Bool {
@@ -321,16 +123,31 @@ enum ExerciseCatalog {
         guard !needle.isEmpty else {
             return true
         }
-        let entry = entriesByCanonicalName[canonicalName]
-        let candidates = [
-            canonicalName,
-            entry?.russianName ?? "",
-            entry?.aliases ?? "",
-        ]
-        return candidates.contains { normalize($0).contains(needle) }
+        let candidates = searchableTextByCanonicalName[canonicalName]
+            ?? [normalize(canonicalName)]
+        return candidates.contains { $0.contains(needle) }
     }
 
-    private static func normalize(_ text: String) -> String {
-        text.lowercased().replacingOccurrences(of: "ё", with: "е")
+    static func normalize(_ text: String) -> String {
+        let folded = text
+            .folding(
+                options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
+                locale: nil
+            )
+            .lowercased()
+            .replacingOccurrences(of: "ё", with: "е")
+            .replacingOccurrences(of: "ł", with: "l")
+        var result = ""
+        var previousWasSpace = true
+        for scalar in folded.unicodeScalars {
+            if CharacterSet.alphanumerics.contains(scalar) {
+                result.unicodeScalars.append(scalar)
+                previousWasSpace = false
+            } else if !previousWasSpace {
+                result.append(" ")
+                previousWasSpace = true
+            }
+        }
+        return result.trimmingCharacters(in: .whitespaces)
     }
 }

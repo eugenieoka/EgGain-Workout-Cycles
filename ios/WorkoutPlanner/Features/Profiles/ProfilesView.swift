@@ -104,7 +104,7 @@ struct ProfilesView: View {
                 Text(profile.name)
                     .font(.headline)
                 Text(
-                    "\(WorkoutStrings.ageLabel(profile.ageYears)) · \(WorkoutStrings.goalLabel(profile.goal)) · \(WorkoutStrings.frequencyLabel(profile.frequency))"
+                    verbatim: "\(WorkoutStrings.ageLabel(profile.ageYears)) · \(WorkoutStrings.goalLabel(profile.goal)) · \(WorkoutStrings.frequencyLabel(profile.frequency))"
                 )
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

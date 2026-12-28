@@ -3,11 +3,11 @@ import Foundation
 enum DayLocalization {
     private struct DayEntry {
         let canonical: String
-        let russian: String
+        let key: String
     }
 
-    private enum DayFocus {
-        case fullBody
+    private enum DayFocus: String {
+        case fullBody = "full_body"
         case upper
         case lower
         case push
@@ -17,65 +17,121 @@ enum DayLocalization {
     }
 
     private static let days: [DayEntry] = [
-        DayEntry(canonical: "Full Body", russian: "Всё тело"),
-        DayEntry(canonical: "Upper", russian: "Верх тела"),
-        DayEntry(canonical: "Lower", russian: "Низ тела"),
-        DayEntry(canonical: "Push", russian: "Жим"),
-        DayEntry(canonical: "Pull", russian: "Тяга"),
-        DayEntry(canonical: "Legs", russian: "Ноги"),
+        DayEntry(canonical: "Full Body", key: "day.full_body"),
+        DayEntry(canonical: "Upper", key: "day.upper"),
+        DayEntry(canonical: "Lower", key: "day.lower"),
+        DayEntry(canonical: "Push", key: "day.push"),
+        DayEntry(canonical: "Pull", key: "day.pull"),
+        DayEntry(canonical: "Legs", key: "day.legs"),
     ]
 
-    static let warmupTitle = "Разминка (рекомендация)"
-    static let cooldownTitle = "Заминка (рекомендация)"
+    static var warmupTitle: String {
+        Localization.string("day.warmup.title")
+    }
+
+    static var cooldownTitle: String {
+        Localization.string("day.cooldown.title")
+    }
 
     static func localizedName(_ canonicalName: String) -> String {
+        localizedName(canonicalName, locale: nil)
+    }
+
+    static func localizedName(_ canonicalName: String, locale: Locale?) -> String {
         for day in days {
             if canonicalName == day.canonical {
-                return day.russian
+                return Localization.string(day.key, locale: locale)
             }
             let prefix = day.canonical + " "
             if canonicalName.hasPrefix(prefix) {
                 let suffix = String(canonicalName.dropFirst(prefix.count))
-                return day.russian + " " + localizedSuffix(suffix)
+                let localizedSuffix = localizedSuffix(suffix, locale: locale)
+                let localizedDay = Localization.string(day.key, locale: locale)
+                return localizedSuffix.isEmpty
+                    ? localizedDay
+                    : localizedDay + " " + localizedSuffix
             }
         }
         return canonicalName
     }
 
     static func warmupItems(for canonicalDayName: String) -> [String] {
+        warmupItems(for: canonicalDayName, locale: nil)
+    }
+
+    static func warmupItems(
+        for canonicalDayName: String,
+        locale: Locale?
+    ) -> [String] {
         let focus = dayFocus(for: canonicalDayName)
+        let areas = mobilityAreas(for: focus, locale: locale)
         return [
-            "5–10 минут лёгкого кардио.",
-            "Динамическая мобилизация: \(mobilityAreas(for: focus)).",
-            "1–2 подхода первого упражнения с лёгкой нагрузкой.",
+            Localization.string("day.warmup.cardio", locale: locale),
+            Localization.formatted(
+                "day.warmup.mobility",
+                locale: locale,
+                arguments: [areas]
+            ),
+            Localization.string("day.warmup.activation", locale: locale),
         ]
     }
 
     static func cooldownItems(for canonicalDayName: String) -> [String] {
+        cooldownItems(for: canonicalDayName, locale: nil)
+    }
+
+    static func cooldownItems(
+        for canonicalDayName: String,
+        locale: Locale?
+    ) -> [String] {
         let focus = dayFocus(for: canonicalDayName)
+        let areas = stretchAreas(for: focus, locale: locale)
         return [
-            "5–10 минут лёгкого кардио.",
-            "Статическая растяжка: \(stretchAreas(for: focus)).",
+            Localization.string("day.cooldown.cardio", locale: locale),
+            Localization.formatted(
+                "day.cooldown.stretch",
+                locale: locale,
+                arguments: [areas]
+            ),
         ]
     }
 
     static func mobilityAreas(for canonicalDayName: String) -> String {
-        mobilityAreas(for: dayFocus(for: canonicalDayName))
+        mobilityAreas(for: canonicalDayName, locale: nil)
+    }
+
+    static func mobilityAreas(
+        for canonicalDayName: String,
+        locale: Locale?
+    ) -> String {
+        mobilityAreas(for: dayFocus(for: canonicalDayName), locale: locale)
     }
 
     static func stretchAreas(for canonicalDayName: String) -> String {
-        stretchAreas(for: dayFocus(for: canonicalDayName))
+        stretchAreas(for: canonicalDayName, locale: nil)
     }
 
-    private static func localizedSuffix(_ suffix: String) -> String {
-        String(suffix.map { character in
+    static func stretchAreas(
+        for canonicalDayName: String,
+        locale: Locale?
+    ) -> String {
+        stretchAreas(for: dayFocus(for: canonicalDayName), locale: locale)
+    }
+
+    private static func localizedSuffix(_ suffix: String, locale: Locale?) -> String {
+        suffix.map { character -> String in
             switch character {
-            case "A": return "А"
-            case "B": return "Б"
-            case "C": return "В"
-            default: return character
+            case "A":
+                return Localization.string("day.suffix.a", locale: locale)
+            case "B":
+                return Localization.string("day.suffix.b", locale: locale)
+            case "C":
+                return Localization.string("day.suffix.c", locale: locale)
+            default:
+                return String(character)
             }
-        })
+        }
+        .joined()
     }
 
     private static func dayFocus(for canonicalDayName: String) -> DayFocus {
@@ -104,27 +160,11 @@ enum DayLocalization {
         name == prefix || name.hasPrefix(prefix + " ")
     }
 
-    private static func mobilityAreas(for focus: DayFocus) -> String {
-        switch focus {
-        case .fullBody: return "плечи, грудь, спина, бёдра и голеностопы"
-        case .upper: return "плечи, грудь, спина и локти"
-        case .lower: return "бёдра, колени и голеностопы"
-        case .push: return "плечи, грудь, локти и запястья"
-        case .pull: return "плечи, спина, локти и запястья"
-        case .legs: return "бёдра, колени и голеностопы"
-        case .general: return "плечи, спина, бёдра и голеностопы"
-        }
+    private static func mobilityAreas(for focus: DayFocus, locale: Locale?) -> String {
+        Localization.string("day.mobility.\(focus.rawValue)", locale: locale)
     }
 
-    private static func stretchAreas(for focus: DayFocus) -> String {
-        switch focus {
-        case .fullBody: return "грудь, спина, плечи, бёдра и икры"
-        case .upper: return "грудь, спина, плечи и руки"
-        case .lower: return "бёдра, икры и поясница"
-        case .push: return "грудь, плечи и трицепсы"
-        case .pull: return "спина, широчайшие, бицепсы и предплечья"
-        case .legs: return "бёдра, икры и поясница"
-        case .general: return "основные группы мышц"
-        }
+    private static func stretchAreas(for focus: DayFocus, locale: Locale?) -> String {
+        Localization.string("day.stretch.\(focus.rawValue)", locale: locale)
     }
 }

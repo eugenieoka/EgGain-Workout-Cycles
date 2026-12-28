@@ -108,7 +108,7 @@ struct CatalogView: View {
                 Text(ExerciseCatalog.localizedName(for: exercise.name))
                     .font(.headline)
                 Text(
-                    "\(WorkoutStrings.muscleGroupLabel(exercise.primaryMuscle)) · \(WorkoutStrings.equipmentListLabel(exercise.requiredEquipment)) · \(WorkoutStrings.kindLabel(exercise.kind))"
+                    verbatim: "\(WorkoutStrings.muscleGroupLabel(exercise.primaryMuscle)) · \(WorkoutStrings.equipmentListLabel(exercise.requiredEquipment)) · \(WorkoutStrings.kindLabel(exercise.kind))"
                 )
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
