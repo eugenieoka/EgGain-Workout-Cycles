@@ -2,6 +2,9 @@ import Foundation
 import Observation
 
 enum AppPaths {
+    static let storageDirectoryName = "Workout"
+    static let databaseFileName = "workout.db"
+
     static func live(
         bundle: Bundle = .main,
         fileManager: FileManager = .default
@@ -21,10 +24,48 @@ enum AppPaths {
             appropriateFor: nil,
             create: true
         )
-        let databaseURL = supportURL
-            .appendingPathComponent("Workout", isDirectory: true)
-            .appendingPathComponent("workout.db")
+        let storageURL = supportURL.appendingPathComponent(
+            storageDirectoryName,
+            isDirectory: true
+        )
+        try prepareStorage(at: storageURL, fileManager: fileManager)
+        let databaseURL = storageURL.appendingPathComponent(databaseFileName)
         return (databaseURL.path, dataURL.path)
+    }
+
+    /// Creates the private storage directory, excludes it from iCloud Backup,
+    /// and applies complete file protection to the directory and its contents.
+    static func prepareStorage(
+        at directoryURL: URL,
+        fileManager: FileManager = .default
+    ) throws {
+        do {
+            try fileManager.createDirectory(
+                at: directoryURL,
+                withIntermediateDirectories: true,
+                attributes: [.protectionKey: FileProtectionType.complete]
+            )
+            try fileManager.setAttributes(
+                [.protectionKey: FileProtectionType.complete],
+                ofItemAtPath: directoryURL.path
+            )
+            var storageURL = directoryURL
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try storageURL.setResourceValues(values)
+            let contents = try fileManager.contentsOfDirectory(
+                at: directoryURL,
+                includingPropertiesForKeys: nil
+            )
+            for fileURL in contents {
+                try fileManager.setAttributes(
+                    [.protectionKey: FileProtectionType.complete],
+                    ofItemAtPath: fileURL.path
+                )
+            }
+        } catch {
+            throw WorkoutError.database
+        }
     }
 }
 

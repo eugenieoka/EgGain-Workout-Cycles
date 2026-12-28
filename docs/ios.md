@@ -5,13 +5,14 @@ the existing C++ `WorkoutService` through an Objective-C++ bridge, so the
 database schema, migrations, plan generation, and validation logic stay shared
 with the console application.
 
-The UI is Russian-language. Source code, comments, and documentation are in
-English. Canonical exercise and plan-day names remain English in the database
-and are localized only for display.
+The UI is localized into English, Russian, Spanish, Kazakh, Ukrainian, and
+Polish. Source code, comments, and documentation are in English. Canonical
+exercise and plan-day names remain English in the database and are localized
+only for display.
 
 ## Requirements
 
-- macOS with Xcode and an iOS 18 or later SDK.
+- macOS with Xcode 26 or later (iOS 26 SDK); the deployment target is iOS 18.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`.
 - The repository `data/` directory, which is bundled into the app.
 
@@ -22,15 +23,16 @@ and are localized only for display.
 | `ios/project.yml` | XcodeGen project definition; source of truth for targets and build settings. |
 | `ios/WorkoutPlanner.xcodeproj` | Generated Xcode project, committed for convenience. |
 | `ios/ThirdParty/nlohmann/json.hpp` | Vendored JSON dependency used by the C++ core. |
-| `ios/WorkoutPlanner/App` | App entry point, `AppContainer`, `SessionStore`, and root tabs. |
+| `ios/WorkoutPlanner/App` | App entry point, `AppContainer`, `AppPaths`, `SessionStore`, and root tabs. |
 | `ios/WorkoutPlanner/Bridge` | Objective-C++ bridge and bridge DTOs. |
 | `ios/WorkoutPlanner/Models` | Swift domain models, enums, and form data. |
 | `ios/WorkoutPlanner/Services` | `WorkoutClient`, client protocol, mappings, and the test mock. |
 | `ios/WorkoutPlanner/Features` | Profiles, catalog, plan generator, and saved-plan screens. |
-| `ios/WorkoutPlanner/Localization` | Russian strings, exercise catalog localization, and day recommendations. |
+| `ios/WorkoutPlanner/Localization` | Localized strings, exercise catalog localization, and day recommendations. |
 | `ios/WorkoutPlanner/Support` | Shared formatting and small SwiftUI helpers. |
 | `ios/WorkoutPlanner/Resources/Assets.xcassets` | App icon asset catalog. |
 | `ios/WorkoutPlanner/Resources/ExerciseMedia` | RepDB exercise illustrations and `manifest.json`. |
+| `ios/WorkoutPlanner/Resources/PrivacyInfo.xcprivacy` | Privacy manifest: no tracking or collected data, UserDefaults reason `CA92.1`. |
 | `ios/WorkoutPlannerTests` | Bridge, client, view-model, media, localization, and UI smoke tests. |
 
 ## Architecture
@@ -75,11 +77,16 @@ SwiftUI View
   decoded as squares are treated as unavailable media without crashing; the
   detail screen simply omits the media section.
 - The live database is created at
-  `Application Support/Workout/workout.db`.
+  `Application Support/Workout/workout.db`. `AppPaths.prepareStorage` creates the
+  `Workout` directory before SQLite opens the database, excludes it from iCloud
+  Backup, and applies complete file protection to the directory and existing
+  database files.
 - On first launch the app creates the schema, applies migrations, and loads the
   seed data.
 - Paths are injected through `AppContainer` and `WorkoutBridge`; tests use
   `:memory:` databases and do not touch the user database.
+- The iOS target is iPhone-only (`TARGETED_DEVICE_FAMILY = 1`), has version
+  `1.0.0` (build `1`), and declares `ITSAppUsesNonExemptEncryption = NO`.
 - The iOS target does not modify the database layer or the C++ service.
 
 ## Screens
@@ -87,11 +94,11 @@ SwiftUI View
 - **Profiles**: list, create, edit, delete, select the current profile, and
   manage one-rep maximum values. Only reps-based exercises are available for
   1RM entry; duration-based exercises are excluded.
-- **Catalog**: browse exercises, search by canonical or Russian names, filter
+- **Catalog**: browse exercises, search by canonical or localized names, filter
   by muscle group, equipment, kind, structure, and difficulty, and open an
   exercise detail screen. The detail screen shows the measurement mode
   (repetitions or duration), square RepDB `start`/`peak` illustrations (or one
-  `main` illustration) with Russian accessibility labels and pose captions.
+  `main` illustration) with localized accessibility labels and pose captions.
   The 1RM section is hidden for duration-based exercises, and the media section
   is hidden when the illustration is unavailable.
 - **Generator**: choose a profile and specialization focus, generate a weekly
@@ -114,12 +121,12 @@ Dynamic Type. The only bundled image assets are the app icon in
 
 ## Localization and formatting
 
-- `WorkoutStrings` contains Russian UI text, enum labels, validation messages,
-  and plan/status wording, including exercise media captions, measurement
-  labels, duration validation, unsupported 1RM errors, and Russian
+- `WorkoutStrings` contains localized UI text, enum labels, validation
+  messages, and plan/status wording, including exercise media captions,
+  measurement labels, duration validation, unsupported 1RM errors, and
   accessibility labels.
-- `ExerciseCatalog` maps all 58 seeded exercise names to Russian display names
-  and supports Russian/canonical search with `ё`/`е` normalization.
+- `ExerciseCatalog` maps all 58 seeded exercise names to localized display
+  names and supports localized/canonical search with `ё`/`е` normalization.
 - `DayLocalization` maps plan-day names and provides warmup/cooldown
   recommendations.
 - `WorkoutFormat` centralizes units and plan formatting, including approximate
@@ -153,6 +160,8 @@ xcodebuild test \
 
 The test target is hosted in the app and covers:
 
+- app storage preparation: creating the missing storage directory, excluding it
+  from backup, protecting existing database files, and failing on invalid paths;
 - bridge initialization, profile/1RM/catalog/plan operations, error mapping,
   and serialized concurrent calls, including measurement/duration DTOs,
   duration plan editing, and exercise replacement;
@@ -163,9 +172,9 @@ The test target is hosted in the app and covers:
 - exercise media: manifest coverage of all 58 canonical exercises, existence
   and 512×512 decoding of all 110 WebP files, graceful handling of missing or
   corrupt manifests/files, and media lookup for every exercise;
-- Russian localization and formatting, including media captions,
-  accessibility labels, measurement labels, duration prescriptions, and
-  unsupported-measurement errors;
+- localization and formatting, including media captions, accessibility labels,
+  measurement labels, duration prescriptions, and unsupported-measurement
+  errors;
 - UI smoke coverage for the root screen, all feature screens, and the
   exercise detail media section with and without available media.
 

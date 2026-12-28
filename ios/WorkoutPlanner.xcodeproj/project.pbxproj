@@ -32,6 +32,7 @@
 		458CD9A9C96359331034E457 /* GeneratedPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 376201A4667BE4A2DDFFDC11 /* GeneratedPlan.swift */; };
 		47A378A373A791F587F0B604 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EBAD88B32BE6A704343EF2 /* UserProfile.swift */; };
 		4B9B8813A3CA1243CAC34D01 /* ProfilesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA71CDA49A67C469B2EFE93 /* ProfilesViewModel.swift */; };
+		4F5D771BCAD4990BA4DF5089 /* AppPathsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED8540F31641280DA0F572B /* AppPathsTests.swift */; };
 		558810A974CBCE7992A96062 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09D59D43BBF24FC7E7BB7357 /* Enums.swift */; };
 		5912052B6998CDDB83F82D00 /* ViewSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D9825B9F9FE1A26DD1A07F /* ViewSmokeTests.swift */; };
 		5AA1D5C645CEFA1540CAEB3A /* DayLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9912350E4F61B134F77883C1 /* DayLocalization.swift */; };
@@ -83,6 +84,7 @@
 		D727D492135A08D04EB8DF68 /* ExerciseMediaCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49F69F9D9521664322D69C81 /* ExerciseMediaCatalogTests.swift */; };
 		DB5694024E5787065C0B9ACA /* ExerciseMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F726B4C7A11BF2BAC034E23 /* ExerciseMedia.swift */; };
 		DC6C770B61DC176EE9526F8F /* PlansViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E53172EDDED048A70EA01316 /* PlansViewModel.swift */; };
+		DC92F3BFBAB715E00F644B09 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 34E0B5381271F27CC78218E2 /* PrivacyInfo.xcprivacy */; };
 		E0A354655862DF56D75B3AEC /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87EC38FD9A168C7B42E8572 /* Plan.swift */; };
 		E2D397C7CC82E2FB91721348 /* OneRepMaxListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570B1564284C4BE299237BED /* OneRepMaxListView.swift */; };
 		E34542BB66EB2124778E0CE9 /* WorkoutFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8074E81567524F301EE4C61 /* WorkoutFormat.swift */; };
@@ -140,6 +142,7 @@
 		296B49BA25E45600020D0A4D /* PlanGeneratorViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanGeneratorViewModelTests.swift; sourceTree = "<group>"; };
 		2B4AC41A915C67954E0B5E8D /* ProfilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesView.swift; sourceTree = "<group>"; };
 		2DD10905FE5805A9B48BF0C2 /* PlanGeneratorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanGeneratorViewModel.swift; sourceTree = "<group>"; };
+		34E0B5381271F27CC78218E2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		376201A4667BE4A2DDFFDC11 /* GeneratedPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedPlan.swift; sourceTree = "<group>"; };
 		3F9C8969CDF1281AC3977E22 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
 		43AD9F63ECA2BD42CA21FA37 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
@@ -205,6 +208,7 @@
 		D921FE0FEB77C3A5C6E9B307 /* PlansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansView.swift; sourceTree = "<group>"; };
 		D994404E32B87EED77B2FEA8 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 		DCA71CDA49A67C469B2EFE93 /* ProfilesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesViewModel.swift; sourceTree = "<group>"; };
+		DED8540F31641280DA0F572B /* AppPathsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPathsTests.swift; sourceTree = "<group>"; };
 		E53172EDDED048A70EA01316 /* PlansViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansViewModel.swift; sourceTree = "<group>"; };
 		E61FBF0E8F410917D1C28F04 /* ExerciseFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ExerciseFilter.cpp; sourceTree = "<group>"; };
 		E7DB6BD6E90B3EB75044235A /* DatabaseInitializer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DatabaseInitializer.cpp; sourceTree = "<group>"; };
@@ -546,6 +550,7 @@
 				FDA02CBAA201DFF961B006B6 /* Assets.xcassets */,
 				4EDAE5C0EB7CF352D0D397F6 /* ExerciseMedia */,
 				AC5113C7C011CE1C975A4956 /* Localizable.xcstrings */,
+				34E0B5381271F27CC78218E2 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -553,6 +558,7 @@
 		F1C217F11F65DDC1F0C4951D /* App */ = {
 			isa = PBXGroup;
 			children = (
+				DED8540F31641280DA0F572B /* AppPathsTests.swift */,
 				50374581B4767F5E91A9BF37 /* SessionStoreTests.swift */,
 			);
 			path = App;
@@ -696,6 +702,7 @@
 				BDFC192AAC502280AA94AD76 /* Assets.xcassets in Resources */,
 				65F1A03FE0DBD4308B5F541B /* ExerciseMedia in Resources */,
 				32D2BCD754A3FBEF20E6FEFB /* Localizable.xcstrings in Resources */,
+				DC92F3BFBAB715E00F644B09 /* PrivacyInfo.xcprivacy in Resources */,
 				F229DB46F6D5C41993F61AE3 /* data in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -707,6 +714,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4F5D771BCAD4990BA4DF5089 /* AppPathsTests.swift in Sources */,
 				91AAB7A6516DB98FEC572EBE /* CatalogViewModelTests.swift in Sources */,
 				D727D492135A08D04EB8DF68 /* ExerciseMediaCatalogTests.swift in Sources */,
 				BF5A78864FC5FB6BA6747FBC /* LocalizationTests.swift in Sources */,
@@ -927,12 +935,14 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../include",
 				);
 				INFOPLIST_KEY_CFBundleDisplayName = EgGain;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -940,6 +950,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -948,7 +959,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "WorkoutPlanner/WorkoutPlanner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -959,11 +970,13 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../include",
 				);
 				INFOPLIST_KEY_CFBundleDisplayName = EgGain;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -971,6 +984,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -979,7 +993,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "WorkoutPlanner/WorkoutPlanner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
