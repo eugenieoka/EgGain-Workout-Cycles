@@ -9,10 +9,10 @@ It automatically builds an individual training plan from a user's experience
 level, goal, available time, health constraints, and available equipment. The
 core is exposed through a Russian-language console UI and an iOS SwiftUI app.
 
-## Team #5
+## Team
 
 - Member 1 - German Kovalev (Itamit12) - database work; documentation
-- Member 2 - Evgeny Belyuk (eugenieoka) - logic, console UI, IOS UI implementation; documentation
+- Member 2 - Eugeny Bialiuk (eugenieoka) - logic, console UI, IOS UI implementation; documentation
 - Member 3 - Ilya Krasovsky (svechof) - marketing, IOS assets implementation; documentation
 
 ## Features
