@@ -220,11 +220,19 @@ final class CatalogViewModelTests: XCTestCase {
     }
 
     func testWorkoutFormatCatalogHelpers() {
-        XCTAssertEqual(WorkoutFormat.seconds(90), "90 сек")
+        let ru = Locale(identifier: "ru")
+        let en = Locale(identifier: "en")
+
+        XCTAssertEqual(WorkoutFormat.seconds(90, locale: ru), "90 сек")
+        XCTAssertEqual(WorkoutFormat.seconds(90, locale: en), "90 sec")
         XCTAssertEqual(WorkoutFormat.difficulty(4), "4/5")
         XCTAssertEqual(
-            WorkoutFormat.prescription(sets: 3, durationSec: 45, restSec: 60),
+            WorkoutFormat.prescription(sets: 3, durationSec: 45, restSec: 60, locale: ru),
             "3 × 45 сек · отдых 60 сек"
+        )
+        XCTAssertEqual(
+            WorkoutFormat.prescription(sets: 3, durationSec: 45, restSec: 60, locale: en),
+            "3 × 45 sec · rest 60 sec"
         )
     }
 

@@ -178,7 +178,10 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
             exercise: exercise,
             client: mock
         )
-        XCTAssertEqual(editor.exerciseName, "Жим лёжа")
+        XCTAssertEqual(
+            editor.exerciseName,
+            ExerciseCatalog.localizedName(for: "Bench Press")
+        )
         XCTAssertTrue(editor.usesWeight)
 
         editor.sets = 0
@@ -272,7 +275,10 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
         // Selecting the current exercise is a no-op.
         editor.selectExercise(benchPress)
         XCTAssertEqual(editor.selectedExerciseId, 3)
-        XCTAssertEqual(editor.exerciseName, "Жим лёжа")
+        XCTAssertEqual(
+            editor.exerciseName,
+            ExerciseCatalog.localizedName(for: "Bench Press")
+        )
         XCTAssertEqual(editor.sets, 5)
         XCTAssertEqual(editor.reps, 8)
         XCTAssertEqual(editor.restSec, 120)
@@ -281,7 +287,10 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
 
         editor.selectExercise(squat)
         XCTAssertEqual(editor.selectedExerciseId, 1)
-        XCTAssertEqual(editor.exerciseName, "Приседания со штангой")
+        XCTAssertEqual(
+            editor.exerciseName,
+            ExerciseCatalog.localizedName(for: "Barbell Back Squat")
+        )
         XCTAssertEqual(editor.measurement, .reps)
         XCTAssertEqual(editor.sets, 5)
         XCTAssertEqual(editor.reps, 8)
@@ -329,7 +338,10 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
 
         editor.selectExercise(plank)
         XCTAssertEqual(editor.selectedExerciseId, 20)
-        XCTAssertEqual(editor.exerciseName, "Планка")
+        XCTAssertEqual(
+            editor.exerciseName,
+            ExerciseCatalog.localizedName(for: "Plank")
+        )
         XCTAssertTrue(editor.isDurationBased)
         XCTAssertEqual(editor.sets, 5)
         XCTAssertEqual(editor.durationSec, 30)
@@ -340,7 +352,10 @@ final class PlanExerciseEditorViewModelTests: XCTestCase {
         editor.durationSec = 45
         editor.selectExercise(bike)
         XCTAssertEqual(editor.selectedExerciseId, 55)
-        XCTAssertEqual(editor.exerciseName, "Велотренажёр")
+        XCTAssertEqual(
+            editor.exerciseName,
+            ExerciseCatalog.localizedName(for: "Stationary Bike")
+        )
         XCTAssertTrue(editor.isDurationBased)
         XCTAssertEqual(editor.durationSec, 45)
         XCTAssertEqual(editor.sets, 5)

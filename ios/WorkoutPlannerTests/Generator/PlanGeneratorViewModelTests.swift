@@ -54,6 +54,7 @@ final class PlanGeneratorViewModelTests: XCTestCase {
 
         viewModel.planName = "  Силовой план  "
         viewModel.makeActive = true
+        let expectedLegsNote = WorkoutStrings.specializationNote(for: .legs)
         let saved = await viewModel.save()
         XCTAssertTrue(saved)
         XCTAssertNil(viewModel.errorMessage)
@@ -67,7 +68,7 @@ final class PlanGeneratorViewModelTests: XCTestCase {
         XCTAssertEqual(stored.goal, .strength)
         XCTAssertEqual(stored.daysPerWeek, 4)
         XCTAssertTrue(stored.isActive)
-        XCTAssertEqual(stored.notes, "Специализация: ноги")
+        XCTAssertEqual(stored.notes, expectedLegsNote)
         XCTAssertEqual(stored.days.count, plan.days.count)
         XCTAssertTrue(stored.hasWorkingWeight)
 
@@ -95,7 +96,7 @@ final class PlanGeneratorViewModelTests: XCTestCase {
         XCTAssertEqual(allPlans.map(\.id), [planId, secondId])
         XCTAssertEqual(allPlans.map(\.name), ["Силовой план", "Второй план"])
         XCTAssertEqual(allPlans.map(\.isActive), [true, false])
-        XCTAssertEqual(allPlans.map(\.notes), ["Специализация: ноги", ""])
+        XCTAssertEqual(allPlans.map(\.notes), [expectedLegsNote, ""])
     }
 
     func testGeneratorEmptyPlanAndClientErrors() async throws {

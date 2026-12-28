@@ -63,4 +63,6 @@ jobs:
             -project WorkoutPlanner.xcodeproj \
             -scheme WorkoutPlanner \
             -destination "platform=iOS Simulator,id=$DEVICE_UDID" \
+            -testLanguage en \
+            -testRegion US \
             CODE_SIGNING_ALLOWED=NO
