@@ -110,8 +110,11 @@ struct PlanGeneratorView: View {
         } header: {
             Text(WorkoutStrings.generatedPlanSectionTitle)
         } footer: {
-            if plan.hasWorkingWeight {
-                Text(WorkoutStrings.approximateWeightPreviewNote)
+            VStack(alignment: .leading, spacing: 6) {
+                if plan.hasWorkingWeight {
+                    Text(WorkoutStrings.approximateWeightPreviewNote)
+                }
+                Text(WorkoutStrings.trainingSafetyDisclaimer)
             }
         }
     }

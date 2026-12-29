@@ -33,7 +33,12 @@ struct ProfilesView: View {
         }
         .navigationTitle(WorkoutStrings.tabProfiles)
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                NavigationLink {
+                    AboutView()
+                } label: {
+                    Label(WorkoutStrings.aboutTitle, systemImage: "info.circle")
+                }
                 Button {
                     isCreating = true
                 } label: {

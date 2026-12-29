@@ -106,7 +106,7 @@ struct ProfileEditorView: View {
                     )
                 }
             }
-            Section(WorkoutStrings.healthSectionTitle) {
+            Section {
                 ForEach(HealthConstraint.all, id: \.self) { constraint in
                     Toggle(
                         WorkoutStrings.healthConstraintLabel(constraint),
@@ -133,6 +133,12 @@ struct ProfileEditorView: View {
                     capitalizeFirst(WorkoutStrings.preferUnilateralLabel),
                     isOn: $viewModel.form.preferUnilateral
                 )
+            } header: {
+                Text(WorkoutStrings.healthSectionTitle)
+            } footer: {
+                Text(WorkoutStrings.healthDisclaimer)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
             Section(WorkoutStrings.additionalSectionTitle) {
                 Toggle(WorkoutStrings.limitSession, isOn: isSessionLimitedBinding)

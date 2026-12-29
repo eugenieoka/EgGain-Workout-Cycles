@@ -98,7 +98,7 @@ final class LocalizationTests: XCTestCase {
                 NSDictionary(contentsOf: pluralsURL) as? [String: Any]
             )
 
-            XCTAssertEqual(strings.count, 422, language.rawValue)
+            XCTAssertEqual(strings.count, 439, language.rawValue)
             XCTAssertEqual(Set(plurals.keys), expectedPluralKeys, language.rawValue)
 
             for (key, value) in strings {

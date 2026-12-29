@@ -108,8 +108,11 @@ struct PlanDetailView: View {
                 InfoRow(label: WorkoutStrings.notesField, value: plan.notes)
             }
         } footer: {
-            if plan.hasWorkingWeight {
-                Text(WorkoutStrings.approximateWeightPlanNote)
+            VStack(alignment: .leading, spacing: 6) {
+                if plan.hasWorkingWeight {
+                    Text(WorkoutStrings.approximateWeightPlanNote)
+                }
+                Text(WorkoutStrings.trainingSafetyDisclaimer)
             }
         }
     }

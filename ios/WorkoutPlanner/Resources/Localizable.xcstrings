@@ -17749,6 +17749,703 @@
           }
         }
       }
+    },
+    "about.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О приложении"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қолданба туралы"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Про застосунок"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aplikacji"
+          }
+        }
+      }
+    },
+    "about.version_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версия"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нұсқа"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версія"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wersja"
+          }
+        }
+      }
+    },
+    "about.age_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain is intended for users aged 13 and older."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain предназначен для пользователей от 13 лет."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain está destinado a usuarios de 13 años o más."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain 13 және одан жоғары жастағы пайдаланушыларға арналған."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain призначений для користувачів віком від 13 років."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain jest przeznaczony dla użytkowników w wieku 13 lat i starszych."
+          }
+        }
+      }
+    },
+    "about.support_section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поддержка"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soporte"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қолдау"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підтримка"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomoc"
+          }
+        }
+      }
+    },
+    "about.support_page": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support page"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Страница поддержки"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página de soporte"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қолдау беті"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сторінка підтримки"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona pomocy"
+          }
+        }
+      }
+    },
+    "about.contact_support": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact support"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Связаться с поддержкой"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contactar con soporte"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Қолдау қызметіне хабарласу"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зв’язатися з підтримкою"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakt z pomocą"
+          }
+        }
+      }
+    },
+    "about.email_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эл. почта"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo electrónico"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Электрондық пошта"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ел. пошта"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail"
+          }
+        }
+      }
+    },
+    "about.privacy_section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфиденциальность"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Құпиялылық"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфіденційність"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prywatność"
+          }
+        }
+      }
+    },
+    "about.privacy_policy_link": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Политика конфиденциальности"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Құпиялылық саясаты"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Політика конфіденційності"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polityka prywatności"
+          }
+        }
+      }
+    },
+    "about.local_data_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your profiles, health details, and training plans are stored only on this device. EgGain does not collect or transmit personal data."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваши профили, данные о здоровье и планы тренировок хранятся только на этом устройстве. EgGain не собирает и не передаёт персональные данные."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus perfiles, datos de salud y planes de entrenamiento se guardan solo en este dispositivo. EgGain no recopila ni transmite datos personales."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сіздің профильдеріңіз, денсаулық деректеріңіз және жаттығу жоспарларыңыз тек осы құрылғыда сақталады. EgGain жеке деректерді жинамайды және бермейді."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваші профілі, дані про здоров’я та плани тренувань зберігаються лише на цьому пристрої. EgGain не збирає й не передає персональні дані."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje profile, dane zdrowotne i plany treningowe są przechowywane tylko na tym urządzeniu. EgGain nie zbiera ani nie przekazuje danych osobowych."
+          }
+        }
+      }
+    },
+    "about.disclaimer_section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medical disclaimer"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медицинская оговорка"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso médico"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медициналық ескерту"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медичне застереження"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastrzeżenie medyczne"
+          }
+        }
+      }
+    },
+    "about.disclaimer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain provides general fitness information and approximate training plans. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before starting or changing an exercise program, especially if you have health conditions, injuries, or symptoms. Stop exercising and seek medical help if you experience pain, dizziness, or other concerning symptoms. Calorie needs and working weights are estimates and may not be suitable for you."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain предоставляет общую информацию о фитнесе и примерные планы тренировок. Приложение не является медицинским изделием и не даёт медицинских советов, не ставит диагнозы и не назначает лечение. Проконсультируйтесь с квалифицированным врачом перед началом или изменением программы тренировок, особенно при наличии заболеваний, травм или симптомов. Прекратите тренировку и обратитесь за медицинской помощью, если почувствуете боль, головокружение или другие тревожные симптомы. Расчёт калорий и рабочие веса являются ориентировочными и могут вам не подходить."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain ofrece información general de fitness y planes de entrenamiento aproximados. No es un dispositivo médico y no proporciona asesoramiento médico, diagnóstico ni tratamiento. Consulta a un profesional sanitario cualificado antes de empezar o cambiar un programa de ejercicios, especialmente si tienes afecciones de salud, lesiones o síntomas. Deja de hacer ejercicio y busca atención médica si sientes dolor, mareos u otros síntomas preocupantes. Las necesidades calóricas y los pesos de trabajo son estimaciones y pueden no ser adecuados para ti."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain жалпы фитнес ақпаратын және шамамен жаттығу жоспарларын ұсынады. Ол медициналық құрылғы болып табылмайды және медициналық кеңес, диагноз немесе емдеу ұсынбайды. Жаттығу бағдарламасын бастамас немесе өзгертпес бұрын, әсіресе денсаулық мәселелері, жарақаттар немесе симптомдар болса, білікті дәрігермен кеңесіңіз. Ауырсыну, бас айналу немесе басқа да алаңдатарлық симптомдар пайда болса, жаттығуды тоқтатып, медициналық көмекке жүгініңіз. Калория қажеттілігі мен жұмыс салмақтары болжамды болып табылады және сізге сәйкес келмеуі мүмкін."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain надає загальну інформацію про фітнес та приблизні плани тренувань. Він не є медичним пристроєм і не надає медичних порад, не встановлює діагнози та не призначає лікування. Проконсультуйтеся з кваліфікованим лікарем перед початком або зміною програми тренувань, особливо за наявності захворювань, травм чи симптомів. Припиніть тренування та зверніться по медичну допомогу, якщо відчуєте біль, запаморочення або інші тривожні симптоми. Потреба в калоріях і робочі ваги є орієнтовними й можуть вам не підходити."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain udostępnia ogólne informacje o fitnessie i przybliżone plany treningowe. Nie jest wyrobem medycznym i nie udziela porad medycznych, nie stawia diagnozy ani nie zaleca leczenia. Przed rozpoczęciem lub zmianą programu ćwiczeń skonsultuj się z wykwalifikowanym pracownikiem ochrony zdrowia, zwłaszcza jeśli masz schorzenia, urazy lub objawy. Przerwij ćwiczenia i zwróć się o pomoc medyczną, jeśli poczujesz ból, zawroty głowy lub inne niepokojące objawy. Zapotrzebowanie kaloryczne i ciężary robocze są szacunkowe i mogą nie być dla Ciebie odpowiednie."
+          }
+        }
+      }
+    },
+    "about.credits_section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Благодарности"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Алғыс"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подяки"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podziękowania"
+          }
+        }
+      }
+    },
+    "about.repdb_license_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise illustrations are used under the RepDB Free Tier License v1.0."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Иллюстрации упражнений используются по лицензии RepDB Free Tier License v1.0."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las ilustraciones de ejercicios se utilizan bajo la licencia RepDB Free Tier License v1.0."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жаттығу иллюстрациялары RepDB Free Tier License v1.0 лицензиясы бойынша пайдаланылады."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ілюстрації вправ використовуються за ліцензією RepDB Free Tier License v1.0."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilustracje ćwiczeń są używane na podstawie licencji RepDB Free Tier License v1.0."
+          }
+        }
+      }
+    },
+    "about.licenses_link": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-source licenses"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лицензии open source"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licencias de código abierto"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ашық бастапқы код лицензиялары"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ліцензії відкритого коду"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licencje open source"
+          }
+        }
+      }
+    },
+    "disclaimer.health_footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain does not provide medical advice. Consult a doctor before starting exercise if you have health conditions or injuries."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain не даёт медицинских советов. Проконсультируйтесь с врачом перед началом тренировок, если у вас есть заболевания или травмы."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain no proporciona asesoramiento médico. Consulta a un médico antes de empezar a hacer ejercicio si tienes afecciones de salud o lesiones."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain медициналық кеңес бермейді. Егер сізде денсаулық мәселелері немесе жарақаттар болса, жаттығуды бастамас бұрын дәрігермен кеңесіңіз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain не надає медичних порад. Проконсультуйтеся з лікарем перед початком тренувань, якщо у вас є захворювання або травми."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EgGain nie udziela porad medycznych. Przed rozpoczęciem ćwiczeń skonsultuj się z lekarzem, jeśli masz schorzenia lub urazy."
+          }
+        }
+      }
+    },
+    "disclaimer.training_footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working weights and calorie values are estimates, not medical or training prescriptions. Stop if you feel pain or dizziness."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рабочие веса и калории являются ориентировочными, а не медицинскими или тренерскими назначениями. Прекратите тренировку при боли или головокружении."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los pesos de trabajo y las calorías son estimaciones, no prescripciones médicas ni de entrenamiento. Detente si sientes dolor o mareos."
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жұмыс салмақтары мен калория мәндері болжамды болып табылады, медициналық немесе жаттықтырушылық тағайындау емес. Ауырсыну немесе бас айналу сезілсе, тоқтаңыз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Робочі ваги та калорії є орієнтовними, а не медичними чи тренерськими приписами. Припиніть тренування, якщо відчуєте біль або запаморочення."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciężary robocze i wartości kaloryczne są szacunkowe, a nie zaleceniami medycznymi ani trenerskimi. Przerwij, jeśli poczujesz ból lub zawroty głowy."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

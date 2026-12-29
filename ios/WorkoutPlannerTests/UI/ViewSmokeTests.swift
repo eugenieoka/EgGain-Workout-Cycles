@@ -89,9 +89,15 @@ final class ViewSmokeTests: XCTestCase {
                 )
             }),
             host(CatalogFilterView(viewModel: catalogViewModel)),
+            host(NavigationStack {
+                AboutView()
+            }),
+            host(NavigationStack {
+                LicensesView()
+            }),
         ]
 
-        XCTAssertEqual(controllers.count, 12)
+        XCTAssertEqual(controllers.count, 14)
         for controller in controllers {
             XCTAssertNotNil(controller.view)
         }

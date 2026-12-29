@@ -112,6 +112,12 @@ SwiftUI View
   measurement mode is unchanged, resets weight, and clears the old exercise's
   notes. Switching measurement mode uses defaults of 10 reps or 30 seconds.
   Duplicate exercises, including within one day, are allowed.
+- **About**: opened from the information button on the Profiles tab. Shows the
+  app version, support links and email, the Privacy Policy link, a local-storage
+  note, the medical disclaimer, the RepDB attribution, and open-source licenses
+  (MIT notice for nlohmann/json).
+- Medical and safety disclaimers also appear in the profile health section and
+  in generated and saved plan summaries.
 
 The interface uses standard SwiftUI navigation, forms, lists, pickers,
 steppers, toggles, alerts, confirmation dialogs, SF Symbols, system colors, and
@@ -147,6 +153,14 @@ the app.
 After adding or removing source files, or after changing `project.yml`, run
 `xcodegen generate` again and commit the regenerated project.
 
+`AppInfo` in `ios/WorkoutPlanner/Support` centralizes the public support email,
+the Privacy Policy and Support URLs, and the RepDB attribution. The public pages
+are `docs/privacy.html` and `docs/support.html`, intended to be published with
+GitHub Pages from the `docs/` directory on `main`:
+
+- `https://eugenieoka.github.io/EgGain-Workout-Cycles/privacy.html`
+- `https://eugenieoka.github.io/EgGain-Workout-Cycles/support.html`
+
 ## Tests
 
 ```bash
@@ -162,6 +176,7 @@ The test target is hosted in the app and covers:
 
 - app storage preparation: creating the missing storage directory, excluding it
   from backup, protecting existing database files, and failing on invalid paths;
+- `AppInfo` links, contact details, version string, and open-source license text;
 - bridge initialization, profile/1RM/catalog/plan operations, error mapping,
   and serialized concurrent calls, including measurement/duration DTOs,
   duration plan editing, and exercise replacement;
@@ -175,8 +190,9 @@ The test target is hosted in the app and covers:
 - localization and formatting, including media captions, accessibility labels,
   measurement labels, duration prescriptions, and unsupported-measurement
   errors;
-- UI smoke coverage for the root screen, all feature screens, and the
-  exercise detail media section with and without available media.
+- UI smoke coverage for the root screen, all feature screens, About and
+  Licenses, and the exercise detail media section with and without available
+  media.
 
 ## CI
 

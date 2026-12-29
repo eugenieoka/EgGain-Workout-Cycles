@@ -25,6 +25,23 @@ enum WorkoutStrings {
     static var validationPlanName: String { Localization.string("validation.plan_name") }
     static var errorNoSelectedProfile: String { Localization.string("error.no_selected_profile") }
     static var appTitle: String { Localization.string("app.title") }
+    static var aboutTitle: String { Localization.string("about.title") }
+    static var aboutVersionLabel: String { Localization.string("about.version_label") }
+    static var aboutAgeNote: String { Localization.string("about.age_note") }
+    static var aboutSupportSection: String { Localization.string("about.support_section") }
+    static var aboutSupportPage: String { Localization.string("about.support_page") }
+    static var aboutContactSupport: String { Localization.string("about.contact_support") }
+    static var aboutEmailLabel: String { Localization.string("about.email_label") }
+    static var aboutPrivacySection: String { Localization.string("about.privacy_section") }
+    static var aboutPrivacyPolicyLink: String { Localization.string("about.privacy_policy_link") }
+    static var aboutLocalDataNote: String { Localization.string("about.local_data_note") }
+    static var aboutDisclaimerSection: String { Localization.string("about.disclaimer_section") }
+    static var aboutDisclaimer: String { Localization.string("about.disclaimer") }
+    static var aboutCreditsSection: String { Localization.string("about.credits_section") }
+    static var aboutRepDBLicenseNote: String { Localization.string("about.repdb_license_note") }
+    static var aboutLicensesLink: String { Localization.string("about.licenses_link") }
+    static var healthDisclaimer: String { Localization.string("disclaimer.health_footer") }
+    static var trainingSafetyDisclaimer: String { Localization.string("disclaimer.training_footer") }
     static var startupErrorTitle: String { Localization.string("startup.error_title") }
     static var errorAlertTitle: String { Localization.string("error.alert_title") }
     static var tabProfiles: String { Localization.string("tab.profiles") }
