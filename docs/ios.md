@@ -34,6 +34,8 @@ only for display.
 | `ios/WorkoutPlanner/Resources/ExerciseMedia` | RepDB exercise illustrations and `manifest.json`. |
 | `ios/WorkoutPlanner/Resources/PrivacyInfo.xcprivacy` | Privacy manifest: no tracking or collected data, UserDefaults reason `CA92.1`. |
 | `ios/WorkoutPlannerTests` | Bridge, client, view-model, media, localization, and UI smoke tests. |
+| `ios/WorkoutPlannerUITests` | UI test target with the App Store screenshot generator. |
+| `docs/app-store` | App Store metadata drafts (`en-US`, `ru`), screenshots, review notes, and the App Store Connect checklist. |
 
 ## Architecture
 
@@ -161,6 +163,10 @@ GitHub Pages from the `docs/` directory on `main`:
 - `https://eugenieoka.github.io/EgGain-Workout-Cycles/privacy.html`
 - `https://eugenieoka.github.io/EgGain-Workout-Cycles/support.html`
 
+App Store submission materials live in `docs/app-store/`. See
+`docs/app-store/README.md` for the metadata drafts, screenshot specifications
+and regeneration steps, App Review notes, and the App Store Connect checklist.
+
 ## Tests
 
 ```bash
@@ -193,6 +199,37 @@ The test target is hosted in the app and covers:
 - UI smoke coverage for the root screen, all feature screens, About and
   Licenses, and the exercise detail media section with and without available
   media.
+
+## App Store screenshots
+
+`ios/WorkoutPlannerUITests/AppStoreScreenshotTests.swift` runs the app on a
+clean install, creates a demo profile and plan, switches between English and
+Russian, and attaches seven screenshots per language to the test result. The
+screenshots are committed under `docs/app-store/screenshots/{en,ru}/`.
+
+The UI test target has its own `WorkoutPlannerUITests` scheme and is not part
+of the default `WorkoutPlanner` scheme or CI run. Run it manually on a booted
+iPhone 17 Pro simulator (portrait, light appearance, overridden status bar):
+
+```bash
+cd ios
+xcrun simctl terminate <UDID> com.workoutplanner.WorkoutPlanner 2>/dev/null || true
+xcrun simctl uninstall <UDID> com.workoutplanner.WorkoutPlanner 2>/dev/null || true
+xcodebuild test \
+  -project WorkoutPlanner.xcodeproj \
+  -scheme WorkoutPlannerUITests \
+  -destination 'platform=iOS Simulator,id=<UDID>' \
+  -only-testing:WorkoutPlannerUITests/AppStoreScreenshotTests \
+  -resultBundlePath /tmp/eggain-screenshots.xcresult \
+  CODE_SIGNING_ALLOWED=NO
+xcrun xcresulttool export attachments \
+  --path /tmp/eggain-screenshots.xcresult \
+  --output-path /tmp/eggain-screenshots
+```
+
+The test requires a clean app install because the demo profile and saved plan
+persist between launches. The full simulator setup and attachment naming are
+documented in `docs/app-store/README.md`.
 
 ## CI
 
